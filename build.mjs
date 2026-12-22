@@ -23,7 +23,7 @@ html = html
   .replace(/>\s*\n\s*</g, '>\n<');
 
 // só vai para a pasta o que o HTML, o CSS ou o JS citam
-const all = html + js, used = new Set([...all.matchAll(/assets\/(?:img|fonts)\/[\w./-]+\.(?:webp|svg|woff2)/g)].map(m => m[0]));
+const all = html + js, used = new Set([...all.matchAll(/assets\/(?:img|fonts)\/[\w./-]+\.(?:webp|jpg|svg|woff2)/g)].map(m => m[0]));
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const img = walk(path.join(root, 'assets/img')).map(f => path.relative(root, f));
 // caminhos montados no JS: assets/img/case/${f}.webp
