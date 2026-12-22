@@ -42,8 +42,8 @@
   .hero .stage{min-height:225px;--H:clamp(190px,min(26vw,44svh),400px)}
 }
 .tag-l{font-size:15px;font-weight:500;color:var(--cinza);margin-bottom:14px}
-h1{font-size:clamp(32px,5.35vw,88px);line-height:.96;letter-spacing:-.035em;text-transform:uppercase;font-weight:800}
-h1 .ln{display:inline-block;vertical-align:top;overflow:hidden;padding-bottom:.06em}
+h1{font-size:clamp(32px,5.35vw,88px);line-height:.96;letter-spacing:-.035em;font-weight:800}
+h1 .ln{display:inline-block;vertical-align:top;overflow:hidden;padding-bottom:.22em;margin-bottom:-.16em}
 .hero-in br.m,.hero-in span.m{display:none}
 /* "negócio pet": roxo, com um risco feito à mão embaixo */
 h1 .risco{padding-bottom:.3em;margin-bottom:-.12em}
