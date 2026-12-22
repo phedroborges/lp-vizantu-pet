@@ -77,10 +77,9 @@ h3{font-weight:700;font-size:clamp(20px,1.7vw,25px);line-height:1.2;letter-spaci
 /* computador: texto e formulário lado a lado, alinhados pelo meio. O topo inteiro cabe na tela e o mapa fica com a maior parte dela */
 @media (min-width:1101px){
   .hero-in{grid-template-columns:minmax(0,1fr) 460px;gap:12px 56px;padding:clamp(90px,11svh,108px) 0 clamp(14px,2.4svh,26px)}
-  .hero-in h1{grid-column:1;align-self:end;font-size:clamp(33px,min(calc((100vw - 600px)/13.9),5.4svh),50px);line-height:1}
-  .hero-t{grid-column:1;align-self:start}.hero-f{grid-column:2;grid-row:1/3;align-self:center}
-  .hero-in .h1-sub{font-size:19px;max-width:none;margin-bottom:4px}
-  .hero-in .lead{font-size:15px;line-height:1.55;max-width:none}
+  .hero-in h1{grid-column:1;align-self:end;font-size:clamp(28px,min(calc((100vw - 600px)/17.8),5.4svh),44px);line-height:1.04}
+  .hero-in .h1-sub{grid-column:1;align-self:start}.hero-f{grid-column:2;grid-row:1/3;align-self:center}
+  .hero-in .h1-sub{font-size:18px;line-height:1.45;max-width:40em;margin:6px 0 0}
   .hero-f .quick input:not([type=checkbox]),.hero-f .quick .btn{height:52px;min-height:52px}.hero-f .quick .consent{font-size:13px!important;padding:4px 0 6px}
   /* o topo termina antes do fim da tela: a faixa de canais e o começo da próxima parte ficam aparecendo */
   .hero{min-height:calc(100svh - clamp(70px,14svh,136px))}
@@ -88,7 +87,15 @@ h3{font-weight:700;font-size:clamp(20px,1.7vw,25px);line-height:1.2;letter-spaci
 }
 .tag-l{font-size:15px;font-weight:500;color:var(--cinza);margin-bottom:14px}
 h1{font-size:clamp(32px,5.35vw,88px);line-height:.96;letter-spacing:-.035em;text-transform:uppercase;font-weight:800}
-h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln{display:inline-block;vertical-align:top;overflow:hidden;padding-bottom:.06em}
+.hero-in br.m,.hero-in span.m{display:none}
+/* "negócio pet": roxo, com um risco feito à mão embaixo */
+h1 .risco{padding-bottom:.3em;margin-bottom:-.12em}
+h1 em{position:relative;font-style:normal;color:var(--baixo)}
+h1 em svg{position:absolute;left:-1%;top:1.13em;width:102%;height:.17em;overflow:visible}
+h1 em path{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.js h1 em svg{animation:risca 560ms var(--ease-io) 480ms both}
+@keyframes risca{from{clip-path:inset(-60% 102% -60% -2%)}to{clip-path:inset(-60% -2%)}}
 h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;display:block}
 .h1-sub{font-family:var(--disp);font-stretch:110%;font-size:clamp(19px,1.9vw,28px);line-height:1.25;margin-bottom:12px;max-width:34ch}
 .lead{color:#D6D6D6;font-size:16.5px;max-width:58ch;text-wrap:pretty}
@@ -115,8 +122,8 @@ h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;displa
 .js .open .gate-p{animation:pupila 900ms var(--ease-io) both}
 @keyframes pupila{0%{opacity:1;transform:scale(.6)}38%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
 .js h1 .ln>*{animation:sobe 480ms var(--ease-out) both}
-.js h1 .ln:nth-child(2)>*{animation-delay:40ms}.js h1 .ln:nth-child(3)>*{animation-delay:80ms}
-.js .hero-t,.js .hero-f{animation:chega 360ms var(--ease-out) 60ms both}
+.js h1 br~.ln>*{animation-delay:40ms}.js h1 .ln:last-child>*{animation-delay:80ms}
+.js .hero-in .h1-sub,.js .hero-f{animation:chega 360ms var(--ease-out) 60ms both}
 .js .hero-f{animation-delay:100ms}
 @keyframes sobe{from{transform:translateY(102%)}}
 @keyframes chega{from{opacity:0;transform:translateY(12px)}}
@@ -722,7 +729,7 @@ h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;displa
 
 /* ---------- telas menores ---------- */
 @media (max-width:1100px){
-  .quick{grid-template-columns:1fr}
+  .quick{grid-template-columns:1fr}.hero-in .h1-sub{align-self:center}
   .nav{display:none}.top-in .btn{margin-left:auto}
   .arq-grid{grid-template-columns:1fr}
   .cc-top{flex-direction:column;align-items:stretch}
@@ -745,8 +752,9 @@ h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;displa
   .hero-in{padding:74px 0 12px;gap:12px}
   h1{font-size:clamp(28px,8.5vw,60px);line-height:1}
   /* celular: título em 3 linhas e sem o parágrafo, para o mapa aparecer já na primeira tela */
+  .hero-in br.m,.hero-in span.m{display:inline}.hero-in br.d,.hero-in span.d{display:none}
   .hero-in h1{font-size:clamp(20px,calc((100vw - 40px)/13.9),52px);line-height:1.04}
-  .hero-in .h1-sub{font-size:17px;margin:0}.hero-in .lead{display:none}
+  .hero-in .h1-sub{font-size:16px;line-height:1.4;margin:0}
   .hero-f .quick input:not([type=checkbox]),.hero-f .quick .btn{height:52px;min-height:52px}.hero-f .quick .consent{font-size:13px!important;padding:4px 0 6px}
   .quick{grid-template-columns:1fr 1fr}.quick input:not([type=checkbox]){padding:0 12px}.quick input::placeholder{font-size:14px}
   .stage{min-height:440px;--H:200px}
