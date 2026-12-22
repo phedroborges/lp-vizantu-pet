@@ -411,18 +411,18 @@ if (caseBox && CASES.length) {
     });
     return `<svg viewBox="0 0 600 600" role="img" aria-label="${c.centro.join(' ')} no centro, ${n} canais em volta e o movimento por fora"><defs><path id="anel" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0"/></defs><circle class="mv-a" cx="300" cy="300" r="270"/><g class="mv-t"><text><textPath href="#anel" textLength="1640">${c.anel}</textPath></text></g>${h}<circle cx="300" cy="300" r="82" fill="#7B3EF3"/><text class="cv-n" x="300" y="306">${c.centro[0]}</text><text class="cv-s" x="300" y="332">${c.centro[1]}</text></svg>`;
   };
-  const NOMES = ['A loja', 'O crescimento', 'O segredo', 'O depoimento'];
+  const NOMES = ['O depoimento', 'O crescimento', 'O segredo', 'A loja'];
   const html = c => `
     <div class="cc">
       <div class="cc-top"><div class="cc-logo">${c.logos.map(l => `<img src="assets/img/case/${l}.webp" alt="" width="84" height="84" loading="lazy">`).join('')}<div><b>${c.nome}</b><span>${c.sub}</span></div></div>
         <div class="cc-tabs" role="tablist" aria-label="Partes do case">${NOMES.map((n, i) => `<button type="button" role="tab" aria-selected="${!i}">${n}</button>`).join('')}</div></div>
       <div class="cc-track" tabindex="0" aria-label="Case ${c.nome}">
-        <article class="cs s-loja"><div class="lj-f">${c.loja.fotos.map(f => img(...f)).join('')}</div>
-          <div class="lj-t"><h3>${c.loja.h}</h3><p>${c.loja.p}</p><ul>${c.loja.links.map(l => `<li><a href="${l[3]}" target="_blank" rel="noopener">${u(l[0])}<span><b>${l[1]}</b><small>${l[2]}</small></span>${u('ne', 'ne')}</a></li>`).join('')}</ul></div></article>
+        <article class="cs s-vid"><div class="vd">${img(c.video.poster, '', 720, 730)}${c.video.url ? '<button type="button" class="vd-p" aria-label="Assistir ao depoimento"><svg><use href="#i-play"/></svg></button>' : '<span class="vd-e"><svg><use href="#i-play"/></svg>Vídeo em breve</span>'}</div><div><h3>${c.video.h}</h3><p>${c.video.p}</p></div></article>
         <article class="cs s-cresc"><div><strong>${c.cresc.n}</strong><h3>${c.cresc.h}</h3><p>${c.cresc.p}</p></div>
           <div class="rev-bars">${c.cresc.barras.map(([t, v, r, g]) => `<div class="rb${g ? ' goal' : ''}" style="--n:${v / c.cresc.barras.at(-1)[1]}"><b>${r}</b><i></i><span>${t}</span></div>`).join('')}</div></article>
         <article class="cs s-seg"><div><h3>${c.segredo.h}</h3><p>${c.segredo.p}</p><ul>${c.segredo.fatos.map(f => `<li><b>${f[0]}</b>${f[1]}</li>`).join('')}</ul></div><div class="roda">${roda(c.segredo)}</div></article>
-        <article class="cs s-vid"><div class="vd">${img(c.video.poster, '', 720, 730)}${c.video.url ? '<button type="button" class="vd-p" aria-label="Assistir ao depoimento"><svg><use href="#i-play"/></svg></button>' : '<span class="vd-e"><svg><use href="#i-play"/></svg>Vídeo em breve</span>'}</div><div><h3>${c.video.h}</h3><p>${c.video.p}</p></div></article>
+        <article class="cs s-loja"><div class="lj-f">${c.loja.fotos.map(f => img(...f)).join('')}</div>
+          <div class="lj-t"><h3>${c.loja.h}</h3><p>${c.loja.p}</p><ul>${c.loja.links.map(l => `<li><a href="${l[3]}" target="_blank" rel="noopener">${u(l[0])}<span><b>${l[1]}</b><small>${l[2]}</small></span>${u('ne', 'ne')}</a></li>`).join('')}</ul></div></article>
       </div>
       <div class="cc-nav"><button type="button" class="ctl" data-d="-1" aria-label="Anterior"><svg><use href="#i-arrow"/></svg></button><button type="button" class="ctl" data-d="1" aria-label="Próximo"><svg><use href="#i-arrow"/></svg></button><span class="cc-prox"></span></div>
       <ul class="case-stats">${c.stats.map(s => `<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ul>
