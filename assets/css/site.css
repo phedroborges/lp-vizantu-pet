@@ -74,6 +74,14 @@ h3{font-weight:700;font-size:clamp(20px,1.7vw,25px);line-height:1.2;letter-spaci
 .hero{display:flex;flex-direction:column;min-height:100svh;background:var(--preto);color:#fff;overflow:hidden}
 .hero-in{display:grid;grid-template-columns:7fr 5fr;gap:26px 72px;align-items:end;padding:108px 0 34px}
 .hero-in h1{grid-column:1/-1}
+/* computador: título e formulário lado a lado, para o mapa dos canais aparecer já na primeira tela */
+@media (min-width:1101px){
+  .hero-in{grid-template-columns:minmax(0,1fr) 432px;gap:20px 64px;padding:112px 0 30px}
+  .hero-in h1{grid-column:1;font-size:clamp(36px,calc((100vw - 580px)/13.9),56px);line-height:1}
+  .hero-t{grid-column:1}.hero-f{grid-column:2;grid-row:1/3}
+  .hero-in .h1-sub{font-size:22px;max-width:none;margin-bottom:8px}
+  .hero-in .lead{font-size:16px}
+}
 .tag-l{font-size:15px;font-weight:500;color:var(--cinza);margin-bottom:14px}
 h1{font-size:clamp(32px,5.35vw,88px);line-height:.96;letter-spacing:-.035em;text-transform:uppercase;font-weight:800}
 h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
@@ -708,6 +716,7 @@ h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;displa
 
 /* ---------- telas menores ---------- */
 @media (max-width:1100px){
+  .quick{grid-template-columns:1fr}
   .nav{display:none}.top-in .btn{margin-left:auto}
   .arq-grid{grid-template-columns:1fr}
   .cc-top{flex-direction:column;align-items:stretch}
@@ -727,8 +736,12 @@ h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;displa
   .top-in{height:64px}.top .btn{display:none}
   .sec-head.two,.hero-in,.prob-in,.cf-in,.faq-in,.gar-in,.final-in{grid-template-columns:minmax(0,1fr)}
   .sec-head.two{gap:16px}
-  .hero-in{padding:88px 0 24px;gap:22px}
+  .hero-in{padding:80px 0 18px;gap:14px}
   h1{font-size:clamp(28px,8.5vw,60px);line-height:1}
+  /* celular: título em 3 linhas e sem o parágrafo, para o mapa aparecer já na primeira tela */
+  .hero-in h1{font-size:clamp(20px,calc((100vw - 40px)/13.9),52px);line-height:1.04}
+  .hero-in .h1-sub{font-size:17px;margin:0}.hero-in .lead{display:none}
+  .quick input,.quick .btn{height:52px}.quick .consent{font-size:13px!important;padding:4px 0 6px}
   .quick{grid-template-columns:1fr}
   .stage{min-height:460px;--H:200px}
   .gate-l{left:-62px}.gate-r{right:-62px}
