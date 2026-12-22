@@ -77,8 +77,19 @@ body.addEventListener('change', () => { err.textContent = ''; }); // o aviso som
 const okPhone = v => /^\d{10,11}$/.test(String(v).replace(/\D/g, ''));
 const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim());
 
+/* cada passo conta uma vez por lead, mesmo se a pessoa voltar e responder de novo */
+function medir(evento, etapa, etapa_id) {
+  const nome = evento !== 'lead_etapa' ? evento : etapa === 1 ? 'generate_lead' : 'formulario_etapa';
+  const chave = nome + etapa;
+  S.medidos = S.medidos || [];
+  if (S.medidos.includes(chave)) return;
+  S.medidos.push(chave); save();
+  window.vpTrack(nome, { etapa, etapa_id }, S.id);
+}
+
 function send(evento, etapa) {
   const st = STEPS[etapa - 1];
+  medir(evento, etapa, st ? st.id : 'fim');
   const payload = {
     evento, lead_id: S.id, etapa, etapa_id: st ? st.id : 'fim', total_etapas: TOTAL,
     dados: S.data, origem: S.origem, pagina: location.href.split('#')[0], enviado_em: new Date().toISOString()
@@ -208,7 +219,11 @@ function paws() {
 }
 
 /* abrir e fechar o formulário por cima da página */
+let abriu = false;
+const aberto = () => { if (!abriu) { abriu = true; window.vpTrack('formulario_aberto'); } };
+quiz.addEventListener('focusin', aberto); // quem responde direto na página, sem abrir a janela
 function open() {
+  aberto();
   slot.appendChild(quiz);
   modal.hidden = false;
   document.body.style.overflow = 'hidden';

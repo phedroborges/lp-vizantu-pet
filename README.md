@@ -19,7 +19,15 @@ No arquivo `assets/js/config.js`:
 - `webhookUrl`: endereço que recebe os leads do formulário. **Vazio, nenhum lead é enviado.**
 - `whatsapp`: número com DDI e DDD, só dígitos. Vazio, o botão do WhatsApp leva para o formulário.
 
-O formato do que é enviado está no topo de `assets/js/form.js`. Tudo em `config.js` fica visível no site: não coloque senha nem chave ali.
+## Códigos de rastreamento
+
+No mesmo `config.js`, em `tags`, cole só o código de cada ferramenta (Meta, Google Analytics, Google Ads, Clarity e, se usar, Tag Manager). Campo vazio não carrega nada. A tabela do que cada uma mede está no topo de `assets/js/track.js`.
+
+Tudo em `config.js` fica visível no site: não coloque senha nem chave ali.
+
+## Formato dos leads
+
+O formato do que é enviado está no topo de `assets/js/form.js`.
 
 ## Mexer no site
 
