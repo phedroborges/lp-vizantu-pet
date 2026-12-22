@@ -71,6 +71,24 @@ function pushNote(k) {
     if (i > 2 && !el.classList.contains('old')) { el.classList.add('old'); setTimeout(() => el.remove(), 420); }
   });
 }
+/* convite para descer: a página rola um pouquinho e volta, duas vezes. Uma vez por visita,
+   só para quem ainda não mexeu em nada, e para na hora se a pessoa tocar, clicar, rolar ou digitar */
+let mexeu = false;
+const SINAIS = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'focusin'];
+const parou = () => { mexeu = true; SINAIS.forEach(e => removeEventListener(e, parou)); };
+SINAIS.forEach(e => addEventListener(e, parou, { passive: true }));
+function convida() {
+  if (mexeu || reduce || document.hidden || scrollY > 2) return;
+  const alto = Math.min(120, innerHeight * .14), ida = 1000;
+  let t0 = 0;
+  requestAnimationFrame(function passo(t) {
+    if (mexeu) return;
+    t0 = t0 || t;
+    const p = Math.min((t - t0) / ida, 2);
+    scrollTo({ top: alto * (1 - Math.cos(2 * Math.PI * p)) / 2, behavior: 'instant' });
+    if (p < 2) requestAnimationFrame(passo); else parou();
+  });
+}
 const heroEl = $('#heroMap'), stage = $('#stage');
 if (heroEl && window.VPMap) {
   const hero = VPMap.create(heroEl, {
@@ -78,7 +96,7 @@ if (heroEl && window.VPMap) {
     view(w, h) {
       return w < 760
         ? { follow: true, tilt: 50, persp: 800, scale: Math.min(.82, w / 560), ax: .5, ay: .56, ox: .5, oy: .1, mk: .82, fade: 0 }
-        : { follow: true, tilt: 54, persp: 1000, scale: Math.max(.56, Math.min(.86, w / 1700, h / 560)), ax: .52, ay: .74, ox: .5, oy: .12, mk: .96, fade: 0 };
+        : { follow: true, tilt: 54, persp: 1000, scale: Math.max(.56, Math.min(.86, w / 1700, h / 560)), ax: .52, ay: h < 340 ? .9 : .74, ox: .5, oy: .12, mk: .96, fade: 0 };
     },
     onStop(k) { const [t, s] = NOTES[k]; hero.setCallout(k, t, s); pushNote(k); },
     onReduced() { ['whatsapp', 'compra', 'recompra'].forEach(pushNote); }
@@ -90,7 +108,7 @@ if (heroEl && window.VPMap) {
     requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('open')));
     heroEl.addEventListener('transitionend', e => {
       if (e.target !== heroEl || e.propertyName !== 'clip-path') return;
-      stage.classList.add('opened'); hero.play(true);
+      stage.classList.add('opened'); hero.play(true); setTimeout(convida, 1300);
     });
   }
 }

@@ -82,7 +82,9 @@ h3{font-weight:700;font-size:clamp(20px,1.7vw,25px);line-height:1.2;letter-spaci
   .hero-in .h1-sub{font-size:19px;max-width:none;margin-bottom:4px}
   .hero-in .lead{font-size:15px;line-height:1.55;max-width:none}
   .hero-f .quick input:not([type=checkbox]),.hero-f .quick .btn{height:52px;min-height:52px}.hero-f .quick .consent{font-size:13px!important;padding:4px 0 6px}
-  .hero .stage{min-height:300px;--H:clamp(200px,min(26vw,50svh),400px)}
+  /* o topo termina antes do fim da tela: a faixa de canais e o começo da próxima parte ficam aparecendo */
+  .hero{min-height:calc(100svh - clamp(70px,14svh,136px))}
+  .hero .stage{min-height:225px;--H:clamp(190px,min(26vw,44svh),400px)}
 }
 .tag-l{font-size:15px;font-weight:500;color:var(--cinza);margin-bottom:14px}
 h1{font-size:clamp(32px,5.35vw,88px);line-height:.96;letter-spacing:-.035em;text-transform:uppercase;font-weight:800}
