@@ -138,7 +138,7 @@ function render() {
     h += `<label for="f-uf">Estado<select id="f-uf" name="uf" autocomplete="address-level1"><option value="">Selecione</option>${UFS.map(u => `<option${S.data.uf === u ? ' selected' : ''}>${u}</option>`).join('')}</select></label>`;
   }
   if (st.opts) h += `<div class="opts${st.opts.wide ? ' wide' : ''}">${st.opts.list.map(optHTML).join('')}</div>`;
-  if (st.consent) h += `<label class="consent" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox"${S.data.aceite ? ' checked' : ''}><span>Sim, podem me chamar no WhatsApp e por e-mail sobre a reunião. Concordo com o uso dos meus dados só para esse contato, conforme a LGPD.</span></label>`;
+  if (st.consent) h += `<label class="consent" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox"${S.data.aceite ? ' checked' : ''}><span>Sim, podem me chamar no WhatsApp e por e-mail sobre a reunião. Concordo com o uso dos meus dados só para esse contato, conforme a LGPD e a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></label>`;
   h += '</div>';
   body.innerHTML = h;
   body.style.animation = 'none'; void body.offsetWidth; body.style.animation = '';

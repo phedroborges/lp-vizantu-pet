@@ -14,7 +14,7 @@
 	}
 
 	# a página é sempre conferida: mudou, o visitante vê na hora
-	@pagina path / /index.html
+	@pagina path / /index.html /privacidade /privacidade.html
 	header @pagina Cache-Control "no-cache"
 
 	# o nome deste arquivo muda a cada versão, então pode ficar guardado
@@ -23,6 +23,9 @@
 
 	@midia path /assets/img/* /assets/fonts/*
 	header @midia Cache-Control "public, max-age=2592000"
+
+	# /privacidade abre privacidade.html
+	try_files {path} {path}.html
 
 	file_server {
 		precompressed br gzip

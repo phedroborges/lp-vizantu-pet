@@ -32,9 +32,11 @@ img.forEach(f => { const n = path.basename(f, path.extname(f)).replace(/-p$/, ''
 fs.rmSync(out, { recursive: true, force: true });
 const put = (f, d) => { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, d); };
 put('index.html', html); put(app, js);
+// política de privacidade: página à parte, sem JavaScript nem rastreamento
+put('privacidade.html', read('privacidade.html').replace(/<style>([\s\S]*?)<\/style>/, (_, c) => `<style>${min(c, 'css')}</style>`));
 used.forEach(f => put(f, fs.readFileSync(path.join(root, f))));
 // já deixa pronto o arquivo comprimido que o servidor entrega (ver Caddyfile)
-['index.html', app].forEach(f => {
+['index.html', 'privacidade.html', app].forEach(f => {
   const d = fs.readFileSync(path.join(out, f));
   put(f + '.br', zlib.brotliCompressSync(d, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: d.length } }));
   put(f + '.gz', zlib.gzipSync(d, { level: 9 }));

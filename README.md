@@ -32,6 +32,7 @@ O formato do que é enviado está no topo de `assets/js/form.js`.
 ## Mexer no site
 
 - Textos: `index.html`
+- Política de privacidade: `privacidade.html`
 - Cases: `assets/js/cases.js`
 - Visual: `assets/css/site.css`
 
