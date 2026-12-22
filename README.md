@@ -31,10 +31,10 @@ O formato do que é enviado está no topo de `assets/js/form.js`.
 
 ## Teste A/B
 
-- Página completa: `/` (`index.html`, `site.css`, `form.js` e outros)
-- Página simples: `/simples` (`simples.html`, `simples.css`, `simples.js`)
+- Página completa: `lp.vizantu.pet` (`index.html`, `site.css`, `form.js` e outros)
+- Página simples: `lps.vizantu.pet` (`simples.html`, `simples.css`, `simples.js`)
 
-As duas usam `base.css`, `config.js` e `track.js`. Todo evento e todo lead levam `versao` ("completa" ou "simples"). Para comparar, use o evento `generate_lead` e, depois, quantas reuniões cada uma gerou.
+As duas saem do mesmo serviço: o `Caddyfile` escolhe a página pelo domínio. As duas usam `base.css`, `config.js` e `track.js`. Todo evento e todo lead levam `versao` ("completa" ou "simples"). Para comparar, use o evento `generate_lead` e, depois, quantas reuniões cada uma gerou.
 
 ## Mexer no site
 

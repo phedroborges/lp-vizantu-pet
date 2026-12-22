@@ -24,6 +24,13 @@
 	@midia path /assets/img/* /assets/fonts/*
 	header @midia Cache-Control "public, max-age=2592000"
 
+	# lps.vizantu.pet (landing page simples) abre a página simples na raiz
+	@lps {
+		host lps.vizantu.pet
+		path / /index.html
+	}
+	rewrite @lps /simples.html
+
 	# /privacidade abre privacidade.html
 	try_files {path} {path}.html
 
