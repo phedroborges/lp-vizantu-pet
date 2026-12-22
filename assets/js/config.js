@@ -16,6 +16,6 @@ window.VP_CONFIG = {
     googleAdsLead: "",      // Google Ads: conversão "deixou contato" (ex.: AW-123456789/AbC-D_efG)
     googleAdsCompleto: "",  // Google Ads: conversão "completou o formulário"
     clarity: "",            // Microsoft Clarity: ID do projeto       (ex.: abc123xyz9)
-    tagManager: ""          // Google Tag Manager, só se for usar     (ex.: GTM-ABC1234)
+    tagManager: "GTM-TH3FHWTX"          // Google Tag Manager, só se for usar     (ex.: GTM-ABC1234)
   }
 };
