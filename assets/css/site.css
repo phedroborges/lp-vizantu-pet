@@ -84,6 +84,7 @@ h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;displa
 .quick input{height:58px;width:100%;min-width:0;padding:0 18px;border:0;border-radius:0;background:#fff;color:var(--txt);font-size:16px;outline-offset:-3px}
 .quick input::placeholder{color:#6B6B6B}
 .quick .btn{grid-column:1/-1}
+.quick .consent{grid-column:1/-1;padding:8px 0 10px;font-size:14px!important;line-height:1.5;color:#DADADA}.quick .consent input{height:22px;width:22px;padding:0;margin:0;outline-offset:3px}
 .quick .err{grid-column:1/-1;margin:0;color:#FF9DB0}
 .err:empty{display:none!important}
 .stage{position:relative;flex:1 1 auto;min-height:400px;--H:clamp(230px,26vw,400px);overflow:hidden}

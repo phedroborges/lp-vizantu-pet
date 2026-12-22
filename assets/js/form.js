@@ -3,18 +3,22 @@
    Formato do envio:
    {
      evento: "lead_etapa" | "lead_completo" | "lead_desqualificado",
-     lead_id, etapa (1..9), etapa_id, total_etapas,
+     lead_id, etapa (1..8), etapa_id, total_etapas,
      dados: { nome, whatsapp, email, negocio, tipo[], cidade, uf, funcionarios,
               problemas[], faturamento, ciente, aceite },
+     consentimento: { aceito, texto, politica, politica_versao, aceito_em, fuso, onde, pagina, navegador },
      origem: { utm_source, utm_medium, utm_campaign, utm_content, utm_term,
                fbclid, gclid, ttclid, referrer, pagina_entrada },
      pagina, enviado_em
-   } */
+   }
+   "consentimento" é a prova da autorização: o texto exato que a pessoa marcou, onde e quando.
+   Nada é enviado antes dela. Quem recebe deve guardar uma linha por aceite, sem editar depois,
+   e somar o que só o servidor sabe: endereço IP e a hora em que chegou. */
 {
 const $ = s => document.querySelector(s);
 const C = window.VP_CONFIG || {};
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const KEY = 'vp_lead_v1';
+const KEY = 'vp_lead_v2';
 const store = {
   get() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } },
   set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} }
@@ -37,7 +41,7 @@ const TIPOS = [
 ];
 const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 const STEPS = [
-  { id: 'contato', title: 'Pra começar: como te chamo e qual o seu WhatsApp?', hint: 'É por ele que a gente marca a reunião.',
+  { id: 'contato', title: 'Pra começar: como te chamo e qual o seu WhatsApp?', hint: 'É por ele que a gente marca a reunião.', consent: true,
     fields: [['nome', 'Seu nome', 'text', 'name', 'Como você se chama?'], ['whatsapp', 'WhatsApp com DDD', 'tel', 'tel', '(00) 00000-0000']] },
   { id: 'email', title: 'Qual o seu melhor e-mail?', hint: 'Para mandar o convite da reunião.',
     fields: [['email', 'E-mail', 'email', 'email', 'seu@email.com']] },
@@ -53,11 +57,20 @@ const STEPS = [
       ['Google e Instagram desorganizados'], ['Outro']] } },
   { id: 'faturamento', title: 'Quanto o negócio fatura por mês, mais ou menos?', hint: 'Fica só entre a gente. Serve para preparar a reunião.',
     opts: { name: 'faturamento', wide: true, list: ['Até R$ 50 mil', 'R$ 50 mil a R$ 80 mil', 'R$ 80 mil a R$ 150 mil', 'R$ 150 mil a R$ 300 mil', 'Mais de R$ 300 mil'].map(x => [x]) } },
-  { id: 'ciencia', title: 'Só pra alinhar antes da reunião', aware: true,
-    opts: { name: 'ciente', wide: true, list: [['Entendi, quero conversar'], ['Não era o que eu procurava']] } },
-  { id: 'confirmar', title: 'Podemos te chamar no WhatsApp para marcar a reunião?', hint: 'Último passo.', consent: true, next: 'Quero minha reunião' }
+  { id: 'ciencia', title: 'Só pra alinhar antes da reunião', aware: true, next: 'Quero minha reunião',
+    opts: { name: 'ciente', wide: true, list: [['Entendi, quero conversar'], ['Não era o que eu procurava']] } }
 ];
 const TOTAL = STEPS.length;
+
+/* o texto do aceite mora no formulário do topo (index.html); aqui ele é só repetido */
+const ACEITE = $('[data-mini] .consent span').innerHTML;
+const POLITICA_VERSAO = '2026-12-22'; // mudou o texto de privacidade.html, muda aqui também
+const registrarAceite = (caixa, onde) => ({
+  aceito: true, texto: caixa.closest('label').textContent.trim().replace(/\s+/g, ' '),
+  politica: new URL('/privacidade', location.href).href, politica_versao: POLITICA_VERSAO,
+  aceito_em: new Date().toISOString(), fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  onde, pagina: location.href.split('#')[0], navegador: navigator.userAgent
+});
 
 let S = { id: uid(), step: 0, data: {}, origem: origin(), fim: null };
 const saved = store.get();
@@ -92,7 +105,7 @@ function send(evento, etapa) {
   medir(evento, etapa, st ? st.id : 'fim');
   const payload = {
     evento, lead_id: S.id, etapa, etapa_id: st ? st.id : 'fim', total_etapas: TOTAL,
-    dados: S.data, origem: S.origem, pagina: location.href.split('#')[0], enviado_em: new Date().toISOString()
+    dados: S.data, consentimento: S.consentimento, origem: S.origem, pagina: location.href.split('#')[0], enviado_em: new Date().toISOString()
   };
   if (!C.webhookUrl) { console.info('[Vizantu Pet] webhook não configurado. Envio:', payload); return; }
   try {
@@ -138,7 +151,7 @@ function render() {
     h += `<label for="f-uf">Estado<select id="f-uf" name="uf" autocomplete="address-level1"><option value="">Selecione</option>${UFS.map(u => `<option${S.data.uf === u ? ' selected' : ''}>${u}</option>`).join('')}</select></label>`;
   }
   if (st.opts) h += `<div class="opts${st.opts.wide ? ' wide' : ''}">${st.opts.list.map(optHTML).join('')}</div>`;
-  if (st.consent) h += `<label class="consent" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox"${S.data.aceite ? ' checked' : ''}><span>Sim, podem me chamar no WhatsApp e por e-mail sobre a reunião. Concordo com o uso dos meus dados só para esse contato, conforme a LGPD e a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></label>`;
+  if (st.consent) h += `<label class="consent" for="f-aceite"><input id="f-aceite" name="aceite" type="checkbox"${S.data.aceite ? ' checked' : ''}><span>${ACEITE}</span></label>`;
   h += '</div>';
   body.innerHTML = h;
   body.style.animation = 'none'; void body.offsetWidth; body.style.animation = '';
@@ -160,7 +173,11 @@ function read() {
     const on = [...body.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
     d[name] = multi ? on : (on[0] || '');
   }
-  if (st.consent) d.aceite = $('#f-aceite').checked;
+  if (st.consent) {
+    const caixa = $('#f-aceite');
+    d.aceite = caixa.checked;
+    S.consentimento = caixa.checked ? registrarAceite(caixa, 'formulário') : null;
+  }
 }
 
 function check() {
@@ -174,7 +191,7 @@ function check() {
   if (st.id === 'local' && (!d.cidade || !d.uf)) return 'Preenche a cidade e o estado.';
   if (st.opts && !st.opts.multi && !d[st.opts.name]) return 'Escolhe uma opção.';
   if (st.opts && st.opts.multi && !(d[st.opts.name] || []).length) return 'Marca pelo menos uma opção.';
-  if (st.consent && !d.aceite) return 'Marca o aceite para a gente poder te chamar.';
+  if (st.consent && !d.aceite) return 'Marca a autorização para a gente poder te chamar.';
   return '';
 }
 
@@ -243,16 +260,19 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) clos
 
 /* formulário rápido (topo do site): nome + WhatsApp, depois segue no passo 2 */
 document.querySelectorAll('[data-mini]').forEach(mini => {
-  const mt = mini.querySelector('[name=whatsapp]'), mn = mini.querySelector('[name=nome]'), me = mini.querySelector('.err');
+  const mt = mini.querySelector('[name=whatsapp]'), mn = mini.querySelector('[name=nome]'), me = mini.querySelector('.err'), ma = mini.querySelector('[name=aceite]');
+  ma.addEventListener('change', () => { me.textContent = ''; });
   mt.addEventListener('input', () => { mt.value = maskPhone(mt.value); });
   mini.addEventListener('submit', e => {
     e.preventDefault();
     const nome = mn.value.trim(), tel = mt.value.trim();
     if (!nome) { me.textContent = 'Escreve o seu nome.'; mn.focus(); return; }
     if (!okPhone(tel)) { me.textContent = 'Confere o WhatsApp: DDD e número.'; mt.focus(); return; }
+    if (!ma.checked) { me.textContent = 'Marca a autorização para a gente poder te chamar.'; ma.focus(); return; }
     me.textContent = '';
     if (S.fim) S = { id: uid(), step: 0, data: {}, origem: S.origem, fim: null };
-    S.data.nome = nome; S.data.whatsapp = tel;
+    S.data.nome = nome; S.data.whatsapp = tel; S.data.aceite = true;
+    S.consentimento = registrarAceite(ma, 'topo da página');
     send('lead_etapa', 1);
     S.step = Math.max(1, S.step); save(); render(); open();
   });
