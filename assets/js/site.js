@@ -183,6 +183,7 @@ if (telas) {
     swapT = setTimeout(() => texts.forEach(([e, f]) => { e.textContent = s[f]; e.classList.remove('out'); }), reduce ? 0 : 170);
     $('#jorN').textContent = n + 1;
     if (s.k === 'recompra') countTo($('#diaN'), 28, 1100, undefined, 1);
+    aviso(s, n);
     $('#leadStatus').textContent = s.st;
     countTo($('#leadPct'), s.v, 500, v => Math.round(v) + '%', nPct); nPct = s.v;
     $('#leadBar').style.transform = `scaleX(${s.v / 100})`;
@@ -196,6 +197,21 @@ if (telas) {
     });
     plan();
   }
+  /* celular: dois avisos por cima do aparelho contam o que a ficha conta no computador */
+  const avs = $('#arqAvs'), [avN, avF] = $$('.av', avs), segs = $$('#jorP li');
+  let avT = 0;
+  function aviso(s, n) {
+    segs.forEach((e, j) => e.classList.toggle('on', j <= n));
+    avs.classList.add('out'); clearTimeout(avT);
+    avT = setTimeout(() => {
+      $('b', avN).textContent = s.dn;
+      $('use', avF).setAttribute('href', '#i-' + s.k);
+      $('small', avF).textContent = 'A IA anotou na ficha';
+      $('b', avF).textContent = s.li; $('span', avF).textContent = s.v + '%';
+      $('i', avF).style.transform = `scaleX(${s.v / 100})`;
+      avs.classList.remove('out');
+    }, reduce ? 0 : 160);
+  }
   /* o dedo chega, aperta e só então a tela troca */
   function plan() {
     clear();
@@ -208,7 +224,21 @@ if (telas) {
     timers.push(setTimeout(() => go((i + 1) % ARQ.length), H));
   }
   const setBtn = () => { playBtn.innerHTML = `<svg aria-hidden="true"><use href="#i-${playing ? 'pause' : 'play'}"/></svg>`; playBtn.setAttribute('aria-label', playing ? 'Pausar' : 'Continuar'); };
-  go(0); playing = !reduce; setBtn();
+  /* celular: a seção segura na tela e a rolagem passa as etapas; no computador elas passam sozinhas */
+  const cel = matchMedia('(max-width:760px)'), trilho = $('.arq-grid'), jor = $('#dia');
+  function rola() {
+    if (!cel.matches) return;
+    const r = trilho.getBoundingClientRect(), livre = r.height - jor.offsetHeight, andou = 64 - r.top;
+    document.body.classList.toggle('na-jornada', andou > 0 && andou < livre);
+    if (andou < -innerHeight || andou > livre + innerHeight) return;
+    const p = Math.max(0, Math.min(.9999, andou / livre)) * ARQ.length, n = Math.floor(p), tap = ARQ[n].tap;
+    if (n !== i) go(n);
+    if (tap) { dedo.style.left = tap[0] + '%'; dedo.style.top = tap[1] + '%'; }
+    dedo.classList.toggle('on', !!tap && p - n > .6); dedo.classList.toggle('ap', !!tap && p - n > .9);
+  }
+  const modo = () => { playing = !reduce && !cel.matches; setBtn(); document.body.classList.remove('na-jornada'); plan(); rola(); };
+  addEventListener('scroll', rola, { passive: true }); cel.addEventListener('change', modo);
+  go(0); modo();
   new IntersectionObserver(e => { vis = e[0].isIntersecting; vis ? plan() : clear(); }, { threshold: .35 }).observe($('.fone-w'));
   playBtn.onclick = () => { playing = !playing; setBtn(); plan(); };
   $('#arqRestart').onclick = () => { playing = !reduce; setBtn(); go(0); };
