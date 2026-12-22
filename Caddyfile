@@ -14,7 +14,7 @@
 	}
 
 	# a página é sempre conferida: mudou, o visitante vê na hora
-	@pagina path / /index.html /privacidade /privacidade.html
+	@pagina path / /index.html /simples /simples.html /privacidade /privacidade.html
 	header @pagina Cache-Control "no-cache"
 
 	# o nome deste arquivo muda a cada versão, então pode ficar guardado

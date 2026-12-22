@@ -1,48 +1,4 @@
-/* Vizantu Pet — identidade Vizantu: preto, branco e roxo chapado.
-   Formas saem do ícone: duas setas e um centro. Sem brilho, sem vidro, sem degradê de fundo. */
-/* fontes servidas do próprio site, só com os caracteres do português */
-@font-face{font-family:"Mona Sans";src:url(../fonts/mona-sans.woff2) format("woff2");font-weight:400 800;font-stretch:100% 116%;font-display:swap}
-@font-face{font-family:Poppins;src:url(../fonts/poppins-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Poppins;src:url(../fonts/poppins-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Poppins;src:url(../fonts/poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Poppins;src:url(../fonts/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
-/* letra provisória com a mesma largura e altura: nada pula quando a fonte certa chega */
-@font-face{font-family:"Mona Reserva";src:local("Arial"),local("Roboto");font-weight:400 599;size-adjust:106.2%;ascent-override:102.6%;descent-override:30.1%;line-gap-override:0%}
-@font-face{font-family:"Mona Reserva";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold");font-weight:600 900;size-adjust:106.2%;ascent-override:102.6%;descent-override:30.1%;line-gap-override:0%}
-@font-face{font-family:"Poppins Reserva";src:local("Arial"),local("Roboto");font-weight:400 599;size-adjust:112.9%;ascent-override:93%;descent-override:31%;line-gap-override:8.9%}
-@font-face{font-family:"Poppins Reserva";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold");font-weight:600 900;size-adjust:107.1%;ascent-override:98%;descent-override:32.7%;line-gap-override:9.3%}
-:root{
-  --preto:#0D0D0D;--grafite:#1A1A1A;--linha:#2E2E2E;--branco:#fff;--gelo:#F4F4F4;--risco:#DEDEDE;
-  --roxo:#7B3EF3;--cima:#6435E7;--baixo:#9147FF;
-  --txt:#141414;--txt-2:#5C5C5C;--cinza:#A8A8A8;
-  --bad:#D92D50;--warn:#A85A00;--good:#7B3EF3;
-  --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
-  --disp:"PP Neue Machina","Mona Sans","Mona Reserva",sans-serif;--sans:Poppins,"Poppins Reserva",system-ui,sans-serif;
-  --seta:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);
-}
-*,*::before,*::after{box-sizing:border-box}
-*{margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.6 var(--sans);color:var(--txt);background:var(--preto);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img,svg{display:block;max-width:100%}
-svg{overflow:visible}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit}
-button{background:none;border:0;padding:0;cursor:pointer}
-ul,ol,dl,dd,figure{list-style:none;margin:0;padding:0}
-:focus-visible{outline:3px solid var(--baixo);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{width:min(1280px,100% - 48px);margin-inline:auto;position:relative}
-section{position:relative}
-h1,h2,h3{font-family:var(--disp);font-stretch:116%;text-wrap:balance}
-h2{font-weight:400;font-size:clamp(32px,4.3vw,64px);line-height:1.04;letter-spacing:-.025em}
-h2 b{font-weight:800}
-h3{font-weight:700;font-size:clamp(20px,1.7vw,25px);line-height:1.2;letter-spacing:-.01em}
-.sec-head.two{display:grid;grid-template-columns:7fr 4fr;gap:32px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
-.sec-head p{max-width:46ch;text-wrap:pretty}
-.eye .c1{fill:var(--cima)}.eye .c2{fill:var(--baixo)}
-.mesh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-
+/* Vizantu Pet — página completa. Fontes, cores e regras gerais ficam em base.css */
 /* botão: a ponta é a seta do ícone */
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:58px;padding:0 34px 0 24px;background:var(--roxo);color:#fff;font-weight:600;font-size:16px;line-height:1.2;clip-path:var(--seta);transition:background-color 160ms ease,transform 160ms var(--ease-out)}
 .btn svg{width:18px;height:18px;flex:none;transition:transform 220ms var(--ease-out)}

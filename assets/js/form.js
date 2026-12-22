@@ -3,6 +3,7 @@
    Formato do envio:
    {
      evento: "lead_etapa" | "lead_completo" | "lead_desqualificado",
+     versao: "completa" | "simples" (teste A/B; a simples manda tudo num envio só, ver simples.js),
      lead_id, etapa (1..8), etapa_id, total_etapas,
      dados: { nome, whatsapp, email, negocio, tipo[], cidade, uf, funcionarios,
               problemas[], faturamento, ciente, aceite },
@@ -104,7 +105,7 @@ function send(evento, etapa) {
   const st = STEPS[etapa - 1];
   medir(evento, etapa, st ? st.id : 'fim');
   const payload = {
-    evento, lead_id: S.id, etapa, etapa_id: st ? st.id : 'fim', total_etapas: TOTAL,
+    evento, versao: 'completa', lead_id: S.id, etapa, etapa_id: st ? st.id : 'fim', total_etapas: TOTAL,
     dados: S.data, consentimento: S.consentimento, origem: S.origem, pagina: location.href.split('#')[0], enviado_em: new Date().toISOString()
   };
   if (!C.webhookUrl) { console.info('[Vizantu Pet] webhook não configurado. Envio:', payload); return; }

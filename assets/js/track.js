@@ -71,11 +71,13 @@ const ADS = { generate_lead: id.googleAdsLead, lead_completo: id.googleAdsComple
 
 /* leadId identifica o lead sem dizer quem é: serve para não contar duas vezes
    quando o CRM também avisar a Meta e o Google sobre o mesmo lead */
+const versao = document.documentElement.dataset.versao || 'completa'; // teste A/B: qual página a pessoa viu
 window.vpTrack = (evento, dados = {}, leadId) => {
+  dados = { ...dados, versao };
   if (id.googleAnalytics) gtag('event', evento, { ...dados, send_to: id.googleAnalytics });
   if (ADS[evento] && id.googleAds) gtag('event', 'conversion', { send_to: ADS[evento], ...(leadId && { transaction_id: leadId }) });
   if (id.tagManager) dl.push({ event: evento, ...dados, ...(leadId && { lead_id: leadId }) });
-  if (id.metaPixel && META[evento]) fbq(...META[evento], {}, leadId ? { eventID: `${leadId}-${evento}` } : undefined);
+  if (id.metaPixel && META[evento]) fbq(...META[evento], { versao }, leadId ? { eventID: `${leadId}-${evento}` } : undefined);
   if (id.clarity) clarity('event', evento);
 };
 
