@@ -31,6 +31,9 @@
 	}
 	rewrite @lps /simples.html
 
+	# endereço antigo da página simples, sem perder os códigos do anúncio (utm)
+	redir /simples https://lps.vizantu.pet/?{query} 302
+
 	# /privacidade abre privacidade.html
 	try_files {path} {path}.html
 
