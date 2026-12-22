@@ -78,7 +78,7 @@ if (heroEl && window.VPMap) {
     view(w, h) {
       return w < 760
         ? { follow: true, tilt: 50, persp: 800, scale: Math.min(.82, w / 560), ax: .5, ay: .56, ox: .5, oy: .1, mk: .82, fade: 0 }
-        : { follow: true, tilt: 54, persp: 1000, scale: Math.max(.62, Math.min(.95, w / 1500)), ax: .52, ay: .74, ox: .5, oy: .12, mk: .96, fade: 0 };
+        : { follow: true, tilt: 54, persp: 1000, scale: Math.max(.56, Math.min(.86, w / 1700, h / 560)), ax: .52, ay: .74, ox: .5, oy: .12, mk: .96, fade: 0 };
     },
     onStop(k) { const [t, s] = NOTES[k]; hero.setCallout(k, t, s); pushNote(k); },
     onReduced() { ['whatsapp', 'compra', 'recompra'].forEach(pushNote); }
