@@ -36,6 +36,14 @@ O formato do que é enviado está no topo de `assets/js/form.js`.
 
 As duas saem do mesmo serviço: o `Caddyfile` escolhe a página pelo domínio. As duas usam `base.css`, `config.js` e `track.js`. Todo evento e todo lead levam `versao` ("completa" ou "simples"). Para comparar, use o evento `generate_lead` e, depois, quantas reuniões cada uma gerou.
 
+## Site vizantu.pet (para o Google e as IAs)
+
+- Textos: `pet/paginas/*.md` (o blog fica em `pet/paginas/blog/`). Página nova é um `.md` novo com o mesmo cabeçalho.
+- Visual: `pet/pet.css`. Montagem: `pet/gera.mjs`.
+- `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` e os dados estruturados são gerados sozinhos.
+- Mudou uma página já publicada? Coloque a data em `pet/datas.json`, por exemplo `"/marketing-para-pet-shop": "2027-01-15"`.
+- Só o `vizantu.pet` aparece na busca. `lp` e `lps` são páginas de anúncio e saem com `noindex`.
+
 ## Mexer no site
 
 - Textos: `index.html`
