@@ -28,9 +28,9 @@ window.VP_CASES = [
       ]
     },
     cresc: {
-      n: '+100%', h: 'de crescimento em um ano.',
-      p: 'A loja dobrou de tamanho do primeiro para o segundo ano. A meta do terceiro é chegar a três vezes o primeiro.',
-      barras: [['1º ano', 1, '1x'], ['2º ano', 2, '2x'], ['3º ano, meta', 3, '3x', true]]
+      n: '+160%', h: 'de faturamento em dois anos.',
+      p: 'Só do primeiro para o segundo ano, a loja mais que dobrou. O terceiro está fechando em cerca de 2,6 vezes o primeiro.',
+      barras: [['1º ano', 1, '1x'], ['2º ano', 2, '+ de 2x'], ['3º ano', 2.6, '2,6x']]
     },
     segredo: {
       h: 'O segredo é uma arquitetura de canais bem montada.',
