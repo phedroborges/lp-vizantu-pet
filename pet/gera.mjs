@@ -5,6 +5,7 @@ export const INDEXNOW = '71379069561ed73a128f55165b125140'; // código público 
 import fs from 'fs';
 import path from 'path';
 export const SITE = 'https://vizantu.pet';
+const INSTA = 'https://www.instagram.com/vizantu/';
 const LP = 'https://lp.vizantu.pet', EMP = SITE + '/#empresa', dir = import.meta.dirname, raiz = path.dirname(dir);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inl = s => esc(s)
@@ -68,7 +69,7 @@ export function geraPet({ min, app }) {
     const ancora = t => /^Para quem a gente/.test(t) ? 'para-quem' : t === 'O que a gente faz' ? 'servicos' : t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const rel = p.tipo === 'home' ? guias : p.tipo === 'blog' ? por('quem').concat(por('faz')) : p.tipo === 'guia' ? guias.filter(x => x !== p).slice(0, 4).concat(por('faz').slice(0, 2)) : [...por(p.grupo === 'faz' ? 'quem' : 'faz'), ...pg.filter(x => x.grupo === p.grupo && x !== p && p.grupo)].slice(0, 6);
     const ld = [
-      { '@type': 'ProfessionalService', '@id': EMP, name: 'Vizantu Pet', url: SITE + '/', logo: SITE + '/logo.png', image: SITE + '/assets/img/link-vizantu-pet.jpg', description: pg.find(x => x.url === '/').resumo, slogan: 'Arquitetura de canais para negócios pet', email: 'contato@vizantu.com.br', taxID: '45.724.220/0001-04', areaServed: { '@type': 'Country', name: 'Brasil' }, parentOrganization: { '@type': 'Organization', name: 'Vizantu', url: 'https://vizantu.com.br/' }, knowsAbout: ['marketing para pet shop', 'marketing veterinário', 'tráfego pago', 'social media', 'Perfil da Empresa no Google', 'arquitetura de canais'], hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços', itemListElement: por('faz').map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.curto, url: SITE + s.url } })) } },
+      { '@type': 'ProfessionalService', '@id': EMP, name: 'Vizantu Pet', url: SITE + '/', logo: SITE + '/logo.png', image: SITE + '/assets/img/link-vizantu-pet.jpg', description: pg.find(x => x.url === '/').resumo, slogan: 'Arquitetura de canais para negócios pet', email: 'contato@vizantu.com.br', taxID: '45.724.220/0001-04', areaServed: { '@type': 'Country', name: 'Brasil' }, parentOrganization: { '@type': 'Organization', name: 'Vizantu' }, sameAs: [INSTA], knowsAbout: ['marketing para pet shop', 'marketing veterinário', 'tráfego pago', 'social media', 'Perfil da Empresa no Google', 'arquitetura de canais'], hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços', itemListElement: por('faz').map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.curto, url: SITE + s.url } })) } },
       { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'Vizantu Pet', inLanguage: 'pt-BR', publisher: { '@id': EMP } },
       { '@type': 'WebPage', '@id': abs + '#pagina', url: abs, name: p.titulo, description: p.desc, inLanguage: 'pt-BR', isPartOf: { '@id': SITE + '/#site' }, about: { '@id': EMP }, dateModified: mod }
     ];
@@ -124,7 +125,7 @@ ${rel.length && p.tipo !== '404' ? `<section><div class="wrap"><h2><span>${p.tip
 </main>
 <footer class="pe"><div class="wrap"><div class="pe-g"><div><b>Vizantu Pet</b>Agência de performance e vendas só para negócios pet. Atendimento on-line em todo o Brasil.</div>
 ${[['Para quem', por('quem')], ['O que a gente faz', [...por('faz'), pg.find(x => x.tipo === 'case')]], ['Blog', guias]].map(([t, l]) => `<div><b>${t}</b><ul>${l.map(x => `<li><a href="${x.url}">${esc(x.curto)}</a></li>`).join('')}</ul></div>`).join('')}</div>
-<div class="pe-f"><span>© 2026 Vizantu Pet · CNPJ 45.724.220/0001-04</span><a href="mailto:contato@vizantu.com.br">contato@vizantu.com.br</a><a href="${LP}/privacidade">Política de privacidade</a></div></div></footer>
+<div class="pe-f"><span>© 2026 Vizantu Pet · CNPJ 45.724.220/0001-04</span><a href="mailto:contato@vizantu.com.br">contato@vizantu.com.br</a><a href="${INSTA}" rel="noopener me">Instagram @vizantu</a><a href="${LP}/privacidade">Política de privacidade</a></div></div></footer>
 </body>
 </html>`.replace(/>\s*\n\s*</g, '>\n<');
   };
@@ -135,7 +136,7 @@ ${[['Para quem', por('quem')], ['O que a gente faz', [...por('faz'), pg.find(x =
   saida['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ind.map(p => `  <url><loc>${SITE}${p.url}</loc><lastmod>${hoje[p.url] || p.data || hoje.padrao}</lastmod></url>`).join('\n')}\n</urlset>\n`;
   saida['robots.txt'] = `# Vizantu Pet: buscadores e assistentes de IA podem ler tudo\n${['*', 'Googlebot', 'Google-Extended', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'meta-externalagent', 'CCBot'].map(b => 'User-agent: ' + b).join('\n')}\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
   const lista = (t, l) => `## ${t}\n\n${l.map(p => `- [${p.curto}](${SITE}${p.url}): ${p.desc}`).join('\n')}\n`;
-  saida['llms.txt'] = `# Vizantu Pet\n\n> ${pg.find(p => p.url === '/').resumo}\n\nEmpresa: Vizantu Pet, braço da Vizantu dedicado a negócios pet. CNPJ 45.724.220/0001-04. Contato: contato@vizantu.com.br. Atende o Brasil todo, on-line, em português.\n\n${lista('Para quem', por('quem'))}\n${lista('Serviços', por('faz'))}\n${lista('Case', pg.filter(p => p.tipo === 'case'))}\n${lista('Guias', guias)}\n## Texto completo\n\n- [llms-full.txt](${SITE}/llms-full.txt): todas as páginas em um arquivo só\n`;
+  saida['llms.txt'] = `# Vizantu Pet\n\n> ${pg.find(p => p.url === '/').resumo}\n\nEmpresa: Vizantu Pet, braço da Vizantu dedicado a negócios pet. CNPJ 45.724.220/0001-04. Contato: contato@vizantu.com.br. Instagram: ${INSTA} Atende o Brasil todo, on-line, em português.\n\n${lista('Para quem', por('quem'))}\n${lista('Serviços', por('faz'))}\n${lista('Case', pg.filter(p => p.tipo === 'case'))}\n${lista('Guias', guias)}\n## Texto completo\n\n- [llms-full.txt](${SITE}/llms-full.txt): todas as páginas em um arquivo só\n`;
   saida['llms-full.txt'] = ind.map(p => `# ${p.h1.replace(' | ', ' ')}\n\nEndereço: ${SITE}${p.url}\n\n${p.resumo}\n\n${p.md.replace(/^\[\[.*\]\]$/gm, '').replace(/^\?\? /gm, '### ').replace(/\]\(\//g, `](${SITE}/`)}`).join('\n\n---\n\n') + '\n';
   saida[INDEXNOW + '.txt'] = INDEXNOW;
   return { saida, paginas: ind.map(p => SITE + p.url) };
