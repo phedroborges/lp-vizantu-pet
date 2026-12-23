@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 export const SITE = 'https://vizantu.pet';
 const INSTA = 'https://www.instagram.com/vizantu/';
+const AUTOR = { '@type': 'Person', '@id': 'https://vizantu.pet/#phedro-borges', name: 'Phedro Borges', jobTitle: 'Fundador da Vizantu Pet', image: 'https://vizantu.pet/assets/img/equipe/phedro-borges.webp', worksFor: { '@id': 'https://vizantu.pet/#empresa' } };
 const LP = 'https://lp.vizantu.pet', EMP = SITE + '/#empresa', dir = import.meta.dirname, raiz = path.dirname(dir);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inl = s => esc(s)
@@ -69,13 +70,13 @@ export function geraPet({ min, app }) {
     const ancora = t => /^Para quem a gente/.test(t) ? 'para-quem' : t === 'O que a gente faz' ? 'servicos' : t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const rel = p.tipo === 'home' ? guias : p.tipo === 'blog' ? por('quem').concat(por('faz')) : p.tipo === 'guia' ? guias.filter(x => x !== p).slice(0, 4).concat(por('faz').slice(0, 2)) : [...por(p.grupo === 'faz' ? 'quem' : 'faz'), ...pg.filter(x => x.grupo === p.grupo && x !== p && p.grupo)].slice(0, 6);
     const ld = [
-      { '@type': 'ProfessionalService', '@id': EMP, name: 'Vizantu Pet', url: SITE + '/', logo: SITE + '/logo.png', image: SITE + '/assets/img/link-vizantu-pet.jpg', description: pg.find(x => x.url === '/').resumo, slogan: 'Arquitetura de canais para negócios pet', email: 'contato@vizantu.com.br', taxID: '45.724.220/0001-04', areaServed: { '@type': 'Country', name: 'Brasil' }, parentOrganization: { '@type': 'Organization', name: 'Vizantu' }, sameAs: [INSTA], knowsAbout: ['marketing para pet shop', 'marketing veterinário', 'tráfego pago', 'social media', 'Perfil da Empresa no Google', 'arquitetura de canais'], hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços', itemListElement: por('faz').map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.curto, url: SITE + s.url } })) } },
+      { '@type': 'ProfessionalService', '@id': EMP, name: 'Vizantu Pet', url: SITE + '/', logo: SITE + '/logo.png', image: SITE + '/assets/img/link-vizantu-pet.jpg', description: pg.find(x => x.url === '/').resumo, slogan: 'Arquitetura de canais para negócios pet', email: 'contato@vizantu.com.br', taxID: '45.724.220/0001-04', areaServed: { '@type': 'Country', name: 'Brasil' }, parentOrganization: { '@type': 'Organization', name: 'Vizantu' }, alternateName: 'Vizantu', sameAs: [INSTA, 'https://www.tiktok.com/@vizantu', 'https://www.linkedin.com/company/vizantu/'], knowsAbout: ['marketing para pet shop', 'marketing veterinário', 'tráfego pago', 'social media', 'Perfil da Empresa no Google', 'arquitetura de canais'], hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços', itemListElement: por('faz').map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.curto, url: SITE + s.url } })) } },
       { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'Vizantu Pet', inLanguage: 'pt-BR', publisher: { '@id': EMP } },
       { '@type': 'WebPage', '@id': abs + '#pagina', url: abs, name: p.titulo, description: p.desc, inLanguage: 'pt-BR', isPartOf: { '@id': SITE + '/#site' }, about: { '@id': EMP }, dateModified: mod }
     ];
     if (trilha.length > 1) ld.push({ '@type': 'BreadcrumbList', itemListElement: trilha.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
     if (p.tipo === 'servico') ld.push({ '@type': 'Service', name: limpo(p.h1.replace(' | ', ' ')), serviceType: p.curto, description: p.resumo, url: abs, provider: { '@id': EMP }, areaServed: { '@type': 'Country', name: 'Brasil' } });
-    if (p.tipo === 'guia' || p.tipo === 'case') ld.push({ '@type': 'Article', headline: limpo(p.h1.replace(' | ', ' ')), description: p.desc, image: SITE + '/assets/img/' + (p.imagem ? p.imagem + '.webp' : 'link-vizantu-pet.jpg'), datePublished: p.data || hoje.padrao, dateModified: mod, author: { '@id': EMP }, publisher: { '@id': EMP }, mainEntityOfPage: { '@id': abs + '#pagina' }, inLanguage: 'pt-BR' });
+    if (p.tipo === 'guia' || p.tipo === 'case') ld.push({ '@type': 'Article', headline: limpo(p.h1.replace(' | ', ' ')), description: p.desc, image: SITE + '/assets/img/' + (p.imagem ? p.imagem + '.webp' : 'link-vizantu-pet.jpg'), datePublished: p.data || hoje.padrao, dateModified: mod, author: AUTOR, publisher: { '@id': EMP }, mainEntityOfPage: { '@id': abs + '#pagina' }, inLanguage: 'pt-BR' });
     if (p.faq.length) ld.push({ '@type': 'FAQPage', '@id': abs + '#perguntas', mainEntity: p.faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: limpo(r) } })) });
     return `<!DOCTYPE html>
 <html lang="pt-BR" data-versao="site">
@@ -114,14 +115,14 @@ ${defs}
 <div class="acao">${cta(p)}<small>Reunião on-line, para todo o Brasil</small></div></div>
 <div class="hero-c"><svg class="l" aria-hidden="true"><use href="#half-l"/></svg><svg class="r" aria-hidden="true"><use href="#half-r"/></svg>${img(`dogs/${p.cao}-p`, 'Cachorro com a bandana roxa da Vizantu Pet', 'fetchpriority="high"')}</div>
 </div></div>
-<div class="resumo"><div class="wrap"><small>${p.tipo === 'guia' ? 'Resposta rápida' : 'Em resumo'}</small><p>${inl(p.resumo)}</p></div></div>
+<div class="resumo"><div class="wrap"><small>${p.tipo === 'guia' ? 'Resposta rápida' : 'Em resumo'}${p.tipo === 'guia' ? '<i>Por Phedro Borges</i>' : ''}</small><p>${inl(p.resumo)}</p></div></div>
 ${p.imagem ? `<div class="larga"><div class="wrap">${img(p.imagem, p.imagemAlt)}</div></div>` : ''}
 <article>
 ${secs.map(([t, c]) => `<section id="${ancora(t)}"><div class="wrap"><h2><span>${esc(t)}</span></h2><div class="tx">${blocos(c, { listas })}</div></div></section>`).join('\n')}
 ${p.faq.length ? `<section class="faq" id="perguntas"><div class="wrap"><h2><span>Perguntas frequentes</span></h2><div class="tx">${p.faq.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${inl(r)}</p></details>`).join('')}</div></div></section>` : ''}
-${rel.length && p.tipo !== '404' ? `<section><div class="wrap"><h2><span>${p.tipo === 'home' ? 'Do nosso blog' : 'Veja também'}</span></h2><div class="tx">${cart(rel)}${p.tipo === 'guia' || p.tipo === 'case' ? `<p class="assina">Escrito pela equipe da Vizantu Pet. Atualizado em <time datetime="${mod}">${dataBR(mod)}</time>.</p>` : ''}</div></div></section>` : ''}
+${rel.length && p.tipo !== '404' ? `<section><div class="wrap"><h2><span>${p.tipo === 'home' ? 'Do nosso blog' : 'Veja também'}</span></h2><div class="tx">${cart(rel)}${p.tipo === 'guia' || p.tipo === 'case' ? `<div class="assina">${img('equipe/phedro-borges', 'Phedro Borges, da Vizantu Pet', 'loading="lazy"')}<p><b>Escrito por Phedro Borges</b>Fundador da Vizantu Pet, agência de marketing só para negócios pet.<br>Atualizado em <time datetime="${mod}">${dataBR(mod)}</time>.</p></div>` : ''}</div></div></section>` : ''}
 </article>
-<section class="fim"><div class="wrap"><div><h2>Quer ver o desenho <b>do seu negócio?</b></h2><p>Você responde o cadastro em 2 minutos e a gente chega na reunião com o raio-x dos seus canais.</p></div>${cta(p, '', 'Fazer meu cadastro')}</div></section>
+<section class="fim"><div class="wrap"><div><h2>Quer ver o desenho <b>do seu negócio?</b></h2><p>Você responde o cadastro em 2 minutos e a gente chega na reunião com o <span style="white-space:nowrap">raio-x</span> dos seus canais.</p></div>${cta(p, '', 'Fazer meu cadastro')}</div></section>
 </main>
 <footer class="pe"><div class="wrap"><div class="pe-g"><div><b>Vizantu Pet</b>Agência de performance e vendas só para negócios pet. Atendimento on-line em todo o Brasil.</div>
 ${[['Para quem', por('quem')], ['O que a gente faz', [...por('faz'), pg.find(x => x.tipo === 'case')]], ['Blog', guias]].map(([t, l]) => `<div><b>${t}</b><ul>${l.map(x => `<li><a href="${x.url}">${esc(x.curto)}</a></li>`).join('')}</ul></div>`).join('')}</div>

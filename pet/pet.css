@@ -50,7 +50,8 @@ article h2>span{display:block;position:sticky;top:108px}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:20px 0;font-weight:600;font-size:18px;line-height:1.4}.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid var(--roxo);border-bottom:2.5px solid var(--roxo);transform:rotate(45deg);margin:-6px 6px 0 0}
 .faq details[open] summary::after{transform:rotate(225deg);margin-top:6px}.faq details p{padding:0 48px 24px 0;max-width:68ch}
-.assina{font-size:15px;color:var(--txt-2)}
+.assina{display:flex;gap:20px;align-items:center;margin-top:36px!important;font-size:15px;line-height:1.55;color:var(--txt-2)}.assina img{width:96px;height:96px;flex:none;object-fit:cover}.assina b{display:block;color:var(--txt);font-size:17px}
+.resumo small i{display:block;font-style:normal;font-weight:400;margin-top:4px}
 .fim{background:var(--preto);color:#fff;overflow:hidden}.fim .wrap{padding:clamp(56px,7vw,104px) 0;display:flex;flex-wrap:wrap;gap:32px 64px;align-items:center;justify-content:space-between}
 .fim h2{max-width:17ch;font-size:clamp(32px,4vw,56px)}.fim p{color:#CFCFCF;margin-top:16px;max-width:48ch}
 .pe{background:var(--preto);color:#CFCFCF;font-size:15px;border-top:1px solid var(--linha)}
