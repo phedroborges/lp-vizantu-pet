@@ -3,7 +3,6 @@
    Aqui o contato chega inteiro de uma vez, então o evento é sempre "lead_completo". */
 {
 const $ = (s, r = document) => r.querySelector(s);
-const C = window.VP_CONFIG || {};
 const forms = document.querySelectorAll('.cad-f'); // um no topo e outro no fim: é o mesmo lead
 let abriu = false;
 const id = crypto.randomUUID ? crypto.randomUUID() : 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -46,10 +45,7 @@ form.addEventListener('submit', e => {
     origem, pagina, enviado_em: agora
   };
   window.vpTrack('generate_lead', { etapa: 1, etapa_id: 'contato' }, id);
-  if (C.webhookUrl) {
-    fetch(C.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(envio), keepalive: true, mode: 'cors' })
-      .catch(x => console.warn('[Vizantu Pet] falha no envio', x));
-  } else console.info('[Vizantu Pet] webhook não configurado. Envio:', envio);
+  window.vpEnviar(envio);
 
   // os dois formulários viram o aviso: a pessoa não precisa preencher de novo
   forms.forEach(f => {

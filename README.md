@@ -16,7 +16,7 @@ Não precisa de variável de ambiente, banco nem volume.
 
 No arquivo `assets/js/config.js`:
 
-- `webhookUrl`: endereço que recebe os leads do formulário. **Vazio, nenhum lead é enviado.**
+- `webhookUrl`: endereço do CRM (Vizantu OS) que recebe os leads do formulário. **Vazio, nenhum lead é enviado.** Se o servidor não responder, `assets/js/enviar.js` tenta de novo.
 - `whatsapp`: número com DDI e DDD, só dígitos. Vazio, o botão do WhatsApp leva para o formulário.
 
 ## Códigos de rastreamento

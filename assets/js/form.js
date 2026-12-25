@@ -108,11 +108,7 @@ function send(evento, etapa) {
     evento, versao: 'completa', lead_id: S.id, etapa, etapa_id: st ? st.id : 'fim', total_etapas: TOTAL,
     dados: S.data, consentimento: S.consentimento, origem: S.origem, pagina: location.href.split('#')[0], enviado_em: new Date().toISOString()
   };
-  if (!C.webhookUrl) { console.info('[Vizantu Pet] webhook não configurado. Envio:', payload); return; }
-  try {
-    fetch(C.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true, mode: 'cors' })
-      .catch(e => console.warn('[Vizantu Pet] falha no envio', e));
-  } catch (e) { console.warn('[Vizantu Pet] falha no envio', e); }
+  window.vpEnviar(payload);
 }
 
 function optHTML(o, i) {
