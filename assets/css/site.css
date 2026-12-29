@@ -223,7 +223,7 @@ h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;displa
 /* ---------- 3. arquitetura ---------- */
 .arq{background:var(--preto);color:#fff;padding:clamp(80px,9vw,140px) 0}
 .arq .sec-head p{color:#CFCFCF}
-.arq-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(300px,4fr);gap:48px;align-items:center}
+.arq-fix{display:grid;grid-template-columns:minmax(0,8fr) minmax(300px,4fr);gap:48px;align-items:center}
 .jor{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:center}
 .jor-cap{display:grid;gap:30px}
 .jor-cap .jc-n{color:var(--cinza);font-size:15px}.jc-n b{font:800 44px/1 var(--disp);font-stretch:116%;color:#fff;margin-right:4px}
@@ -686,16 +686,24 @@ h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;displa
 .mbar{display:none}
 
 /* ---------- telas menores ---------- */
+/* computador e tablet: a seção segura na tela e a rolagem troca a etapa. Em janela baixa demais ela volta a passar sozinha (mesma medida no site.js) */
+@media (min-width:1101px) and (min-height:600px),(min-width:761px) and (max-width:1100px) and (min-height:920px){
+  .arq-grid{height:calc(100svh - 76px + 7.5*45svh)}
+  .arq-fix{position:sticky;top:76px;height:calc(100svh - 76px)}
+  .fi-ctl .ctl{display:none}.fi-ctl span{margin:0}
+}
+@media (min-width:1101px) and (min-height:600px) and (max-height:789px){.jor,.ficha{zoom:.88}}
+@media (min-width:1101px) and (min-height:600px) and (max-height:699px){.jor,.ficha{zoom:.76}}
 /* a jornada no celular: segmentos do progresso e avisos (só aparecem na versão por rolagem) */
 .jor-p,.avs,.pt{display:none}
 @media (min-width:761px) and (max-width:1100px){
-  .arq .arq-grid{grid-template-columns:340px minmax(0,1fr);gap:28px 24px}.arq .jor{display:contents}
+  .arq .arq-fix{grid-template-columns:340px minmax(0,1fr);gap:28px 24px;align-content:center}.arq .jor{display:contents}
   .arq .jor-cap{grid-column:1/-1;grid-template-columns:auto 1fr 1fr;gap:28px;align-items:start}
 }
 @media (max-width:1100px){
   .quick{grid-template-columns:1fr}.hero-in .h1-sub{align-self:center}
   .nav{display:none}.top-in .btn{margin-left:auto}
-  .arq-grid{grid-template-columns:1fr}
+  .arq-fix{grid-template-columns:1fr}
   .cc-top{flex-direction:column;align-items:stretch}
   .s-loja{grid-template-columns:1fr;padding:0;gap:0}.lj-f{grid-template-rows:auto 200px}.lj-t{padding:32px 28px}
   .cs:not(.s-loja){padding:32px 28px;gap:28px 36px}.s-vid{grid-template-columns:1fr}
@@ -735,7 +743,7 @@ h1 i{font-style:normal;font-weight:400;display:block}h1 b{font-weight:800;displa
   .slab-in{padding-left:0}.slab .mesh{display:none}
   .slab .slab-c,.cta-form .slab-c{color:rgba(255,255,255,.1)}
   /* jornada: o trilho é alto, o conteúdo fica preso na tela e a rolagem troca a etapa */
-  .arq{padding-bottom:0}.ficha{display:none}
+  .arq{padding-bottom:0}.ficha{display:none}.arq-fix{display:contents}
   .arq-grid{display:block;position:relative;height:calc(100svh - 64px + 8*66svh)}
   /* uma parada por etapa: cada arrastada passa uma tela, sem pular. Fora daqui não há paradas, a página rola livre */
   html{scroll-snap-type:y proximity}

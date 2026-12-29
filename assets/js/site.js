@@ -224,25 +224,33 @@ if (telas) {
     timers.push(setTimeout(() => go((i + 1) % ARQ.length), H));
   }
   const setBtn = () => { playBtn.innerHTML = `<svg aria-hidden="true"><use href="#i-${playing ? 'pause' : 'play'}"/></svg>`; playBtn.setAttribute('aria-label', playing ? 'Pausar' : 'Continuar'); };
-  /* celular: a seção segura na tela e a rolagem passa as etapas; no computador elas passam sozinhas */
-  const cel = matchMedia('(max-width:760px)'), trilho = $('.arq-grid'), jor = $('#dia');
+  /* a seção segura na tela e a rolagem passa as etapas. Só em janela baixa demais elas passam sozinhas (mesma medida no site.css) */
+  const cel = matchMedia('(max-width:760px)'), pc = matchMedia('(min-width:1101px) and (min-height:600px),(min-width:761px) and (max-width:1100px) and (min-height:920px)');
+  const trilho = $('.arq-grid'), rolagem = () => cel.matches || pc.matches;
+  /* no computador a primeira tela já chega à vista, então ela dura meia etapa */
+  const medida = () => { const el = cel.matches ? $('#dia') : $('#arqFix'), r = trilho.getBoundingClientRect(), topo = parseFloat(getComputedStyle(el).top), ini = cel.matches ? 0 : .5; return { r, topo, ini, livre: r.height - el.offsetHeight, passos: ARQ.length - ini }; };
   function rola() {
-    if (!cel.matches) return;
-    const r = trilho.getBoundingClientRect(), livre = r.height - jor.offsetHeight, andou = 64 - r.top;
-    document.body.classList.toggle('na-jornada', andou > 0 && andou < livre);
+    if (!rolagem()) return;
+    const { r, topo, ini, livre, passos } = medida(), andou = topo - r.top;
+    document.body.classList.toggle('na-jornada', cel.matches && andou > 0 && andou < livre);
     if (andou < -innerHeight || andou > livre + innerHeight) return;
-    const p = Math.max(0, Math.min(.9999, andou / livre)) * ARQ.length, n = Math.floor(p), tap = ARQ[n].tap;
+    const p = ini + Math.max(0, Math.min(.9999, andou / livre)) * passos, n = Math.floor(p), tap = ARQ[n].tap;
     if (n !== i) go(n);
     if (tap) { dedo.style.left = tap[0] + '%'; dedo.style.top = tap[1] + '%'; }
     dedo.classList.toggle('on', !!tap && p - n > .6); dedo.classList.toggle('ap', !!tap && p - n > .9);
   }
-  const modo = () => { playing = !reduce && !cel.matches; setBtn(); document.body.classList.remove('na-jornada'); plan(); rola(); };
-  addEventListener('scroll', rola, { passive: true }); cel.addEventListener('change', modo);
+  const modo = () => { playing = !reduce && !rolagem(); setBtn(); document.body.classList.remove('na-jornada'); plan(); rola(); };
+  addEventListener('scroll', rola, { passive: true }); [cel, pc].forEach(m => m.addEventListener('change', modo));
   go(0); modo();
-  new IntersectionObserver(e => { vis = e[0].isIntersecting; vis ? plan() : clear(); }, { threshold: .35 }).observe($('.fone-w'));
+  new IntersectionObserver(e => { vis = e.at(-1).isIntersecting; vis ? plan() : clear(); }, { threshold: .35 }).observe($('.fone-w'));
   playBtn.onclick = () => { playing = !playing; setBtn(); plan(); };
   $('#arqRestart').onclick = () => { playing = !reduce; setBtn(); go(0); };
-  list.addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; playing = false; setBtn(); go(+li.dataset.i); });
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return;
+    const n = +li.dataset.i;
+    if (!rolagem()) { playing = false; setBtn(); go(n); return; }
+    const { r, topo, ini, livre, passos } = medida();
+    scrollTo({ top: scrollY + r.top - topo + Math.max(0, (n + .3 - ini) / passos) * livre, behavior: 'instant' });
+  });
 }
 
 /* ---------- 4. auditoria: painel ---------- */
