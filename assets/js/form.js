@@ -42,24 +42,16 @@ const TIPOS = [
 ];
 const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 const STEPS = [
-  { id: 'contato', title: 'Pra começar: como te chamo e qual o seu WhatsApp?', hint: 'É por ele que a gente marca a reunião.', consent: true,
+  { id: 'contato', title: 'Pra começar: qual o seu nome e seu WhatsApp?', hint: 'É por lá que o Phedro te chama pra marcar a conversa.', consent: true,
     fields: [['nome', 'Seu nome', 'text', 'name', 'Como você se chama?'], ['whatsapp', 'WhatsApp com DDD', 'tel', 'tel', '(00) 00000-0000']] },
-  { id: 'email', title: 'Qual o seu melhor e-mail?', hint: 'Para mandar o convite da reunião.',
-    fields: [['email', 'E-mail', 'email', 'email', 'seu@email.com']] },
   { id: 'negocio', title: 'Me conta do seu negócio', hint: 'Pode marcar mais de um tipo, como loja e consultório.',
     fields: [['negocio', 'Nome do negócio', 'text', 'organization', 'Ex.: Pet Shop Amigo Fiel']], opts: { name: 'tipo', multi: true, list: TIPOS } },
-  { id: 'local', title: 'Onde fica a loja?', hint: 'Atendemos o Brasil todo, on-line.', local: true },
-  { id: 'equipe', title: 'Quantas pessoas trabalham no negócio?', hint: 'Contando com você.',
-    opts: { name: 'funcionarios', list: ['Só eu', '2 a 3', '4 a 10', '11 a 20', 'Mais de 20'].map(x => [x]) } },
-  { id: 'problema', title: 'O que mais pesa hoje?', hint: 'Pode marcar mais de um.',
+  { id: 'local', title: 'Onde fica o seu negócio?', hint: 'Atendemos o Brasil todo, on-line.', local: true },
+  { id: 'problema', title: 'O que mais pesa aí hoje?', hint: 'Pode marcar mais de um.', next: 'Quero minha reunião',
     opts: { name: 'problemas', multi: true, wide: true, list: [
-      ['Falta de cliente novo (gerar demanda)'], ['Cliente que não volta (recompra)'], ['Horário vazio na agenda'],
-      ['Atendimento da equipe no WhatsApp (treinamento)'], ['Não sei de onde vem o cliente'],
-      ['Google e Instagram desorganizados'], ['Outro']] } },
-  { id: 'faturamento', title: 'Quanto o negócio fatura por mês, mais ou menos?', hint: 'Fica só entre a gente. Serve para preparar a reunião.',
-    opts: { name: 'faturamento', wide: true, list: ['Até R$ 50 mil', 'R$ 50 mil a R$ 80 mil', 'R$ 80 mil a R$ 150 mil', 'R$ 150 mil a R$ 300 mil', 'Mais de R$ 300 mil'].map(x => [x]) } },
-  { id: 'ciencia', title: 'Só pra alinhar antes da reunião', aware: true, next: 'Quero minha reunião',
-    opts: { name: 'ciente', wide: true, list: [['Entendi, quero conversar'], ['Não era o que eu procurava']] } }
+      ['Falta de cliente novo'], ['Cliente que compra uma vez e some'], ['Horário vazio na agenda'],
+      ['Equipe demorando ou atendendo mal no WhatsApp'], ['Não sei de onde vêm os meus clientes'],
+      ['Google e Instagram desorganizados'], ['Outro']] } }
 ];
 const TOTAL = STEPS.length;
 
@@ -75,7 +67,7 @@ const registrarAceite = (caixa, onde) => ({
 
 let S = { id: uid(), step: 0, data: {}, origem: origin(), fim: null };
 const saved = store.get();
-if (saved && saved.id) { S = saved; if (!S.origem) S.origem = origin(); if (typeof S.data.tipo === 'string') S.data.tipo = S.data.tipo ? [S.data.tipo] : []; }
+if (saved && saved.id) { S = saved; if (!S.origem) S.origem = origin(); if (typeof S.data.tipo === 'string') S.data.tipo = S.data.tipo ? [S.data.tipo] : []; if (S.step >= TOTAL) S.step = 0; }
 
 const body = $('#qzBody'), form = $('#qzForm'), back = $('#qzBack'), next = $('#qzNext'), bar = $('#qzBar'), err = $('#qzErr'), nextBtn = next.closest('button');
 const quiz = $('#quiz'), home = $('#quizHome'), modal = $('#modal'), slot = $('#modalSlot');
@@ -135,8 +127,8 @@ function render() {
   const st = STEPS[S.step];
   back.hidden = S.step === 0; nextBtn.hidden = false;
   next.textContent = st.next || 'Continuar';
-  bar.style.transform = `scaleX(${S.step / TOTAL})`;
-  let h = `<p class="qz-step">Pergunta ${S.step + 1} de ${TOTAL}</p><h3>${esc(st.title)}</h3>`;
+  bar.style.transform = `scaleX(${(S.step + 1) / TOTAL})`;
+  let h = `<h3>${esc(st.title)}</h3>`;
   if (st.hint) h += `<p class="hint">${esc(st.hint)}</p>`;
   if (st.aware) h += `<div class="aware">A <b>Vizantu Pet</b> é uma assessoria de performance e vendas <b>especialista só em negócios pet</b>: pet shops, banho e tosa, clínicas, hospitais veterinários e hotéis pet. O trabalho é mensal, e o valor é apresentado na reunião.</div>`;
   h += '<div class="qz-fields">';
@@ -180,15 +172,15 @@ function read() {
 function check() {
   const st = STEPS[S.step], d = S.data;
   if (st.id === 'contato') {
-    if (!d.nome) return 'Escreve o seu nome.';
-    if (!okPhone(d.whatsapp)) return 'Confere o WhatsApp: DDD e número.';
+    if (!d.nome) return 'Escreva o seu nome.';
+    if (!okPhone(d.whatsapp)) return 'Confira o WhatsApp: DDD e número.';
   }
-  if (st.id === 'email' && !okMail(d.email)) return 'Confere o e-mail.';
-  if (st.id === 'negocio') { if (!d.negocio) return 'Escreve o nome do negócio.'; if (!(d.tipo || []).length) return 'Escolhe o tipo de negócio.'; }
-  if (st.id === 'local' && (!d.cidade || !d.uf)) return 'Preenche a cidade e o estado.';
-  if (st.opts && !st.opts.multi && !d[st.opts.name]) return 'Escolhe uma opção.';
-  if (st.opts && st.opts.multi && !(d[st.opts.name] || []).length) return 'Marca pelo menos uma opção.';
-  if (st.consent && !d.aceite) return 'Marca a autorização para a gente poder te chamar.';
+  if (st.id === 'email' && !okMail(d.email)) return 'Confira o e-mail.';
+  if (st.id === 'negocio') { if (!d.negocio) return 'Escreva o nome do negócio.'; if (!(d.tipo || []).length) return 'Escolha o tipo de negócio.'; }
+  if (st.id === 'local' && (!d.cidade || !d.uf)) return 'Preencha a cidade e o estado.';
+  if (st.opts && !st.opts.multi && !d[st.opts.name]) return 'Escolha uma opção.';
+  if (st.opts && st.opts.multi && !(d[st.opts.name] || []).length) return 'Marque pelo menos uma opção.';
+  if (st.consent && !d.aceite) return 'Marque a autorização para a gente poder te chamar.';
   return '';
 }
 
@@ -263,9 +255,9 @@ document.querySelectorAll('[data-mini]').forEach(mini => {
   mini.addEventListener('submit', e => {
     e.preventDefault();
     const nome = mn.value.trim(), tel = mt.value.trim();
-    if (!nome) { me.textContent = 'Escreve o seu nome.'; mn.focus(); return; }
-    if (!okPhone(tel)) { me.textContent = 'Confere o WhatsApp: DDD e número.'; mt.focus(); return; }
-    if (!ma.checked) { me.textContent = 'Marca a autorização para a gente poder te chamar.'; ma.focus(); return; }
+    if (!nome) { me.textContent = 'Escreva o seu nome.'; mn.focus(); return; }
+    if (!okPhone(tel)) { me.textContent = 'Confira o WhatsApp: DDD e número.'; mt.focus(); return; }
+    if (!ma.checked) { me.textContent = 'Marque a autorização para a gente poder te chamar.'; ma.focus(); return; }
     me.textContent = '';
     if (S.fim) S = { id: uid(), step: 0, data: {}, origem: S.origem, fim: null };
     S.data.nome = nome; S.data.whatsapp = tel; S.data.aceite = true;

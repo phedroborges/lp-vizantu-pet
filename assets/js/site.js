@@ -38,15 +38,21 @@ const onScroll = () => {
   document.body.classList.toggle('past-hero', scrollY > heroSec.offsetHeight - 200);
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const contatoSec = $('#contato');
+if (contatoSec) {
+  new IntersectionObserver(es => {
+    document.body.classList.toggle('no-contato', es.at(-1).isIntersecting);
+  }, { threshold: .05 }).observe(contatoSec);
+}
 
 /* ---------- 1. hero: a cidade ---------- */
 const NOTES = {
-  instagram: ['Viu o anúncio no Instagram', 'sinal enviado para a Meta'],
-  google: ['Buscou “pet shop perto de mim”', 'sinal enviado para o Google'],
+  instagram: ['Viu o anúncio no Instagram', 'Instagram aprendeu o perfil'],
+  google: ['Buscou “pet shop perto de mim”', 'Google aprendeu a busca'],
   gmb: ['Abriu o seu perfil no Google', 'conferiu horário e avaliações'],
   reclame: ['Conferiu sua reputação', 'Reclame Aqui'],
   cidade: ['Te achou no app da cidade', 'ex.: SoloTudo, Ache Rápido'],
-  tiktok: ['Assistiu 3 vídeos no TikTok', 'sinal enviado para o TikTok'],
+  tiktok: ['Assistiu 3 vídeos no TikTok', 'TikTok aprendeu o perfil'],
   site: ['Viu o catálogo no site', 'ração 10 kg'],
   whatsapp: ['+1 conversa no WhatsApp', 'origem: anúncio do Instagram'],
   compra: ['+1 venda · R$ 189', 'registrada no sistema da loja'],
@@ -137,13 +143,13 @@ once([$('#virada'), $('#contato')], null, { rootMargin: '0px 0px -25% 0px' });
    tap = onde o dedo toca, em % da tela. */
 const u = (k, c = '') => `<svg class="${c}"><use href="#i-${k}"/></svg>`;
 const ARQ = [
-  { k: 'instagram', st: 'Lead desconhecido', v: 8, tap: [50, 84], up: 'Vê o seu anúncio de ração no Instagram', dn: 'Anúncio com oferta clara, para quem tem cachorro e mora perto', li: 'Viu o anúncio de ração 15 kg', p: ['meta'],
+  { k: 'instagram', st: 'Viu o anúncio', v: 8, tap: [50, 84], up: 'Vê o seu anúncio de ração no Instagram', dn: 'Anúncio com oferta clara, para quem tem cachorro e mora perto', li: 'Viu o anúncio de ração 15 kg', p: ['meta'],
     h: `<div class="ig-h">${u('compra')}<span><b>seupetshop</b><small>Patrocinado</small></span></div><div class="ig-p"><b class="a">Ração 15 kg com entrega hoje</b><img src="assets/img/dogs/caramelo-p.webp" alt="" width="440" height="642" loading="lazy"></div><div class="ig-c a" style="--i:2">Saiba mais ${u('ne')}</div><div class="ig-t a" style="--i:3"><b>312 curtidas</b><span>A ração do seu cachorro chega hoje aí.</span></div>` },
-  { k: 'google', st: 'Contato', v: 22, tap: [50, 62], up: 'Pesquisa no Google para comparar', dn: 'Você aparece no topo da busca e no mapa', li: 'Buscou “ração perto de mim”', p: ['google'],
+  { k: 'google', st: 'Pesquisando', v: 22, tap: [50, 62], up: 'Pesquisa no Google para comparar', dn: 'Você aparece no topo da busca e no mapa', li: 'Buscou “ração perto de mim”', p: ['google'],
     h: `<div class="go-l">${u('google')}</div><div class="go-b"><span class="dig">ração perto de mim</span></div><div class="go-r a" style="--i:3"><small>Patrocinado</small><b>Seu Pet Shop: ração com entrega hoje</b><span>Peça pelo WhatsApp e receba em casa.</span></div><div class="go-r m a" style="--i:5"><i class="mp"></i><b>Seu Pet Shop</b><span><em>4,9 ★</em> · 128 avaliações</span><span class="ok">Aberto agora · 2 km</span></div>` },
-  { k: 'gmb', st: 'Lead potencial', v: 36, tap: [80, 57], up: 'Abre o seu perfil e lê as avaliações', dn: 'Horário certo, fotos novas e avaliações respondidas', li: 'Leu as avaliações, mora a 2 km', p: ['google'],
+  { k: 'gmb', st: 'Interessada na loja', v: 36, tap: [80, 57], up: 'Abre o seu perfil e lê as avaliações', dn: 'Horário certo, fotos novas e avaliações respondidas', li: 'Leu as avaliações, mora a 2 km', p: ['google'],
     h: `<div class="gm-m"><i class="pino">${u('gmb')}</i></div><div class="gm-c"><b>Seu Pet Shop</b><span><em>4,9 ★★★★★</em> 128 avaliações</span><span class="ok">Aberto · fecha às 18:00</span><div class="gm-a"><i>Rotas</i><i>Ligar</i><i class="s">Site</i></div><p class="a" style="--i:3">“Responderam rápido e entregaram no mesmo dia.”</p><p class="r a" style="--i:5"><b>Resposta da loja</b>Obrigado! Um abraço no Thor.</p></div>` },
-  { k: 'site', st: 'Lead potencial', v: 50, tap: [50, 88], up: 'Olha o preço no seu site', dn: 'Catálogo com preço e botão que abre o WhatsApp', li: 'Viu a ração de 15 kg no catálogo', p: ['meta', 'google', 'tiktok'],
+  { k: 'site', st: 'Interessada na loja', v: 50, tap: [50, 88], up: 'Olha o preço no seu site', dn: 'Catálogo com preço e botão que abre o WhatsApp', li: 'Viu a ração de 15 kg no catálogo', p: ['meta', 'google', 'tiktok'],
     h: `<div class="st-h"><b>Seu Pet Shop</b><span>Loja · Banho · Entrega</span></div><div class="st-f a"><img src="assets/img/icones/04-recompra-de-racao.webp" alt="" width="220" height="224" loading="lazy"><div><b>Ração 15 kg</b><strong>R$ 189</strong><small>Entrega hoje</small></div></div><div class="st-g"><div class="a" style="--i:2"><img src="assets/img/icones/21-banho-e-tosa.webp" alt=""><b>Banho</b><span>R$ 95</span></div><div class="a" style="--i:3"><img src="assets/img/icones/22-hotel-pet.webp" alt=""><b>Caminha</b><span>R$ 129</span></div></div><div class="st-w">${u('whatsapp')}Pedir no WhatsApp</div>` },
   { k: 'whatsapp', st: 'Cliente interessada', v: 74, tap: [88, 92], up: 'Chama no WhatsApp e fecha o pedido', dn: 'Equipe responde em 3 minutos com script, e a IA confere', li: 'Chamou, atendida pela Ana em 3 min', p: ['meta'],
     h: `<div class="wa-h">${u('compra')}<span><b>Seu Pet Shop</b><small>online</small></span></div><div class="wa-c"><p class="me a" style="--i:1">Oi! Quero a ração de 15 kg do catálogo<small>10:12</small></p><p class="a" style="--i:5">Oi, Marina! Aqui é a Ana. Temos sim, R$ 189. Entrego hoje até as 17h, pode ser?<small>10:15</small></p><p class="me a" style="--i:9">Pode! Pago no Pix<small>10:16</small></p><p class="a" style="--i:13">Fechado! Já está separando aqui.<small>10:16</small></p></div><div class="wa-i"><span>Mensagem</span><i>${u('ne')}</i></div>` },
@@ -170,13 +176,19 @@ if (telas) {
     const [x, y] = ant && n === i + 1 && ant.tap || [50, 50];
     clear();
     if (n !== i) {
+      const primeiro = i === -1;
       el.classList.add('zero'); el.classList.remove('on', 'cheia', 'fora');
       el.style.setProperty('--x', x + '%'); el.style.setProperty('--y', y + '%');
       el.style.zIndex = ++z; void el.offsetWidth;
-      el.classList.remove('zero'); el.classList.add('on');
-      // depois de abrir, a tela solta o recorte dela e as de baixo saem de cena
-      clearTimeout(cheiaT);
-      cheiaT = setTimeout(() => { el.classList.add('cheia'); T.forEach(t => t !== el && t.classList.add('fora')); }, 680);
+      if (primeiro) {
+        el.classList.add('on', 'cheia');
+        T.forEach(t => t !== el && t.classList.add('fora'));
+        el.classList.remove('zero');
+      } else {
+        el.classList.remove('zero'); el.classList.add('on');
+        clearTimeout(cheiaT);
+        cheiaT = setTimeout(() => { el.classList.add('cheia'); T.forEach(t => t !== el && t.classList.add('fora')); }, 680);
+      }
     }
     i = n;
     clearTimeout(swapT); texts.forEach(([e]) => e.classList.add('out'));
@@ -206,7 +218,7 @@ if (telas) {
     avT = setTimeout(() => {
       $('b', avN).textContent = s.dn;
       $('use', avF).setAttribute('href', '#i-' + s.k);
-      $('small', avF).textContent = 'A IA anotou na ficha';
+      $('small', avF).textContent = 'A IA anotou sobre a cliente';
       $('b', avF).textContent = s.li; $('span', avF).textContent = s.v + '%';
       $('i', avF).style.transform = `scaleX(${s.v / 100})`;
       avs.classList.remove('out');
@@ -233,8 +245,13 @@ if (telas) {
     if (!rolagem()) return;
     const { r, topo, ini, livre, passos } = medida(), andou = topo - r.top;
     document.body.classList.toggle('na-jornada', cel.matches && andou > 0 && andou < livre);
-    if (andou < -innerHeight || andou > livre + innerHeight) return;
-    const p = ini + Math.max(0, Math.min(.9999, andou / livre)) * passos, n = Math.floor(p), tap = ARQ[n].tap;
+    if (livre <= 0) return;
+    if (andou < -innerHeight || andou > livre + innerHeight) {
+      const borda = andou <= 0 ? 0 : ARQ.length - 1;
+      if (i !== borda) go(borda);
+      return;
+    }
+    const p = ini + Math.max(0, Math.min(.9999, andou / livre)) * passos, n = Math.max(0, Math.min(ARQ.length - 1, Math.floor(p))), tap = ARQ[n].tap;
     if (n !== i) go(n);
     if (tap) { dedo.style.left = tap[0] + '%'; dedo.style.top = tap[1] + '%'; }
     dedo.classList.toggle('on', !!tap && p - n > .6); dedo.classList.toggle('ap', !!tap && p - n > .9);
@@ -439,18 +456,24 @@ if (caseBox && CASES.length) {
     const c = CASES[k]; caseBox.innerHTML = html(c);
     const tr = $('.cc-track', caseBox), sl = $$('.cs', tr), tb = $$('.cc-tabs button', caseBox), [pv, nx] = $$('.cc-nav .ctl', caseBox), px = $('.cc-prox', caseBox);
     let at = 0;
+    const ajustaAltura = n => {
+      tr.style.height = innerWidth <= 760 && sl[n] ? sl[n].offsetHeight + 'px' : '';
+    };
     const mark = n => {
       at = n; tb.forEach((b, i) => b.setAttribute('aria-selected', i === n));
       pv.disabled = n === 0; nx.disabled = n === sl.length - 1;
       px.textContent = n < sl.length - 1 ? 'A seguir: ' + NOMES[n + 1].toLowerCase() : '';
       const b = tb[n], bx = b.parentNode; bx.scrollTo({ left: b.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
+      ajustaAltura(n);
     };
     const ir = n => tr.scrollTo({ left: sl[n].offsetLeft - sl[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
     let raf = 0;
     tr.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const n = Math.round(tr.scrollLeft / tr.clientWidth); if (n !== at) mark(n); }); }, { passive: true });
     tb.forEach((b, i) => b.onclick = () => ir(i));
     pv.onclick = () => ir(Math.max(0, at - 1)); nx.onclick = () => ir(Math.min(sl.length - 1, at + 1));
+    addEventListener('resize', () => ajustaAltura(at));
     mark(0);
+    sl.forEach(s => $$('img', s).forEach(im => im.addEventListener('load', () => ajustaAltura(at))));
     once(sl, null, { threshold: .3 });
     whenVisible($('.roda', caseBox));
     const pl = $('.vd-p', caseBox);
@@ -463,7 +486,8 @@ if (caseBox && CASES.length) {
   } else tabs.remove();
   mount(0);
 }
-once([$('#normas'), $('#howSteps'), $('#garV'), $('#pqStage')], null, { rootMargin: '0px 0px -25% 0px' });
+once([$('#normas'), $('#garV'), $('#pqStage')], null, { rootMargin: '0px 0px -25% 0px' });
+once([$('#howSteps')], null, { rootMargin: '0px 0px -5% 0px' });
 once([$('#finalDog')], null, { rootMargin: '0px 0px -40% 0px' });
 
 /* ---------- 8. para quem: um cachorro por tipo de negócio ---------- */

@@ -47,7 +47,7 @@
       <input id="tFone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000">
       <label for="tTipo">Qual é o seu negócio?</label>
       <select id="tTipo" name="tipo"><option value="">Toque para escolher</option><option>Pet shop</option><option>Banho e tosa</option><option>Consultório</option><option>Clínica</option><option>Hospital veterinário</option><option>Hotel pet</option><option>Outro</option></select>
-      <label class="consent" for="tAceite"><input id="tAceite" name="aceite" type="checkbox"><span>Autorizo a Vizantu Pet a entrar em contato comigo por WhatsApp, ligação e e-mail, e concordo com a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+      <label class="consent" for="tAceite"><input id="tAceite" name="aceite" type="checkbox"><span>Autorizo a Vizantu Pet a falar comigo por WhatsApp ou ligação, e concordo com a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
       <small class="err" role="alert"></small>
       <button class="btn" type="submit"><span>Quero que me chamem</span><svg aria-hidden="true"><use href="#i-ne"/></svg></button>
       <p class="gar">Não bateu a meta? <b>O mês seguinte é grátis.</b></p>
@@ -56,16 +56,39 @@
   </div>
 </section>
 
-<!-- 2. MÉTODO -->
+<!-- 2. DOR + MÉTODO -->
 <section class="met" id="metodo">
   <div class="wrap">
-    <h2>Como a gente monta a sua arquitetura de canais</h2>
+    <div class="dor-box">
+      <p class="dor-k">Isso acontece aí todo dia e você nem vê o dinheiro saindo:</p>
+      <ul class="dor-list">
+        <li><b>Google dizendo “fechado”</b><span>O cliente olha no celular, acha que não abriu e compra no concorrente.</span></li>
+        <li><b>WhatsApp demorando pra responder</b><span>A equipe está no banho ou no balcão. Quando responde, o tutor já marcou em outro lugar.</span></li>
+        <li><b>Ração acabando sem ninguém avisar</b><span>Passaram 30 dias, a loja não lembrou e o cliente pediu no aplicativo.</span></li>
+      </ul>
+    </div>
+    <h2>Como a gente resolve isso com uma boa arquitetura de canais</h2>
     <ol class="tres pecas">
       <li><span class="ico"><img src="assets/img/icones/32-diagnostico-e-acessos.webp" alt="" width="260" height="321" loading="lazy"></span><h3>1. Arruma a casa</h3><p>Google com o horário certo, Instagram organizado e WhatsApp com resposta pronta.</p></li>
       <li><span class="ico"><img src="assets/img/icones/12-anuncios.webp" alt="" width="260" height="223" loading="lazy"></span><h3>2. Traz cliente novo</h3><p>Anúncios para quem tem bicho em casa e mora perto de você.</p></li>
       <li><span class="ico"><img src="assets/img/icones/04-recompra-de-racao.webp" alt="" width="220" height="224" loading="lazy"></span><h3>3. Faz o cliente voltar</h3><p>Aviso no WhatsApp na hora de comprar ração, dar banho ou vacinar de novo.</p></li>
     </ol>
     <p class="mes">Todo mês você vê <b>quantos clientes chegaram e de onde vieram.</b></p>
+    <div class="aud-mini">
+      <div class="aud-txt">
+        <h3>A IA também confere o seu WhatsApp</h3>
+        <p>Não adianta trazer cliente se o atendimento demora ou deixa esfriar. Toda semana você vê quem demorou pra responder, quem ficou sem resposta e o que a equipe pode melhorar, sem precisar abrir conversa por conversa.</p>
+        <p class="cfmv"><b>Tem consultório, clínica ou hospital?</b> Toda campanha segue as regras do CFMV e do CRMV, sem risco pro seu conselho.</p>
+      </div>
+      <div class="aud-chat" aria-label="Exemplo de conferência do WhatsApp pela IA">
+        <p class="ab in">Oi, quanto fica o banho de um shih-tzu?<small>10:42</small></p>
+        <span class="af bad">Demorou 42 min pra responder</span>
+        <p class="ab out">Oi, tudo bem? Depende do tamanho.<small>11:24</small></p>
+        <span class="af bad">Não passou preço nem horário</span>
+        <span class="af good">Resposta certa sugerida pela IA</span>
+        <p class="ab sug">Oi, Marina! O banho do shih-tzu fica R$ 95. Tenho 14h ou 16h hoje, qual prefere?</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -90,6 +113,10 @@
   <div class="wrap como-in">
     <div class="como-t">
       <h2>Você só precisa se cadastrar, o resto começa com a gente</h2>
+      <div class="quem">
+        <img src="assets/img/equipe/phedro-borges.webp" alt="Phedro Borges, fundador da Vizantu Pet" width="216" height="216" loading="lazy">
+        <div><b>Quem fala com você sou eu: Phedro Borges</b><small>Fundador da Vizantu Pet · Mineiros, Goiás</small><p>Sem robô e sem telemarketing. Eu mesmo te chamo no WhatsApp pra gente marcar a conversa e ver o seu negócio.</p></div>
+      </div>
       <img class="bia" src="assets/img/bia-e-nico-no-whatsapp.webp" alt="Tutora sentada com o cachorro, respondendo no WhatsApp" width="640" height="800" loading="lazy">
     </div>
     <ol class="passos">
@@ -116,7 +143,7 @@
       <input id="fFone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000">
       <label for="fTipo">Qual é o seu negócio?</label>
       <select id="fTipo" name="tipo"><option value="">Toque para escolher</option><option>Pet shop</option><option>Banho e tosa</option><option>Consultório</option><option>Clínica</option><option>Hospital veterinário</option><option>Hotel pet</option><option>Outro</option></select>
-      <label class="consent" for="fAceite"><input id="fAceite" name="aceite" type="checkbox"><span>Autorizo a Vizantu Pet a entrar em contato comigo por WhatsApp, ligação e e-mail, e concordo com a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+      <label class="consent" for="fAceite"><input id="fAceite" name="aceite" type="checkbox"><span>Autorizo a Vizantu Pet a falar comigo por WhatsApp ou ligação, e concordo com a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
       <small class="err" role="alert"></small>
       <button class="btn" type="submit"><span>Quero que me chamem</span><svg aria-hidden="true"><use href="#i-ne"/></svg></button>
     </form>
@@ -134,12 +161,13 @@
       <details><summary>Preciso entender de internet?</summary><p>Não. A gente cuida da parte técnica e explica tudo de um jeito simples.</p></details>
       <details><summary>Minha loja já vende. O que vocês trazem a mais?</summary><p>A gente mede o que você vende hoje antes de começar. Daí em diante, todo mês você vê o que entrou a mais e de qual canal veio.</p></details>
       <details><summary>Já tive agência e não deu certo.</summary><p>Ela te mostrava de onde veio cada cliente? Aqui você recebe esse número todo mês, junto com a auditoria do atendimento.</p></details>
-      <details><summary>Como a IA sabe de onde veio o cliente?</summary><p>Cada conversa do WhatsApp chega marcada com o anúncio ou o canal de origem. A inteligência artificial lê o atendimento, identifica agendamento e venda e devolve esse sinal para a Meta, o Google e o TikTok. É tudo automático.</p></details>
+      <details><summary>Como a IA sabe de onde veio o cliente?</summary><p>Cada conversa do WhatsApp chega marcada com o anúncio ou o canal de origem. A inteligência artificial lê o atendimento, vê quem agendou ou comprou e avisa o Instagram e o Google para trazerem mais clientes parecidos. É tudo automático.</p></details>
+      <details><summary>Vocês seguem as regras do CFMV para clínica e consultório?</summary><p>Sim. Toda campanha veterinária sai dentro da Resolução CFMV 1.649/2025: com nome e CRMV do responsável técnico, sem prometer resultado, sem preço de cirurgia e sem consulta grátis como isca.</p></details>
       <details><summary>Como funciona o mês grátis?</summary><p>Na reunião a gente combina uma meta para os primeiros 30 dias de campanha. Se ela não bater, trabalhamos o mês seguinte sem cobrar. Vale com a verba mínima de anúncio combinada na reunião e a sua equipe respondendo no WhatsApp com o script.</p></details>
       <details><summary>Em quanto tempo começa a rodar?</summary><p>Em até 5 dias úteis, contando de quando você manda os acessos e as fotos. Verificações do Google e da Meta podem levar mais, porque não dependem da gente.</p></details>
-      <details><summary>Eu preciso gravar?</summary><p>Sim. A gente te diz o que e como gravar e cuida da edição.</p></details>
+      <details><summary>Eu preciso gravar?</summary><p>Sim, porque você está aí dentro da loja e atendemos o Brasil todo. Mas é coisa simples no celular mesmo, mostrando os bichos e o dia a dia. A gente manda o que falar, edita tudo e também resolve boa parte das peças com IA e outros formatos, pra você não precisar viver na frente da câmera.</p></details>
       <details><summary>Vocês atendem a minha cidade?</summary><p>Sim. Atendemos o Brasil todo, on-line. Na arquitetura entram também os apps de busca da sua região, como SoloTudo, Ache Rápido e Encontre Empresas.</p></details>
-      <details><summary>Quanto custa?</summary><p>Depende do desenho do seu negócio. Você vê o valor na reunião e decide na hora.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende do tamanho e do que o seu negócio precisa. Na reunião a gente mostra o desenho dos seus canais e te passa o valor certinho, sem compromisso.</p></details>
     </div>
   </div>
 </section>
@@ -148,7 +176,7 @@
 
 <div class="zig" aria-hidden="true"></div>
 <footer class="foot"><div class="wrap"><p><a href="/privacidade">Política de privacidade</a></p><small>© <span id="year">2026</span> Vizantu Pet · CNPJ 45.724.220/0001-04 · <a href="mailto:contato@vizantu.com.br">contato@vizantu.com.br</a></small></div></footer>
-<a class="btn fixo" href="#contato" id="fixo"><span>Quero mais clientes</span><svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+<div class="fixo-bar" id="fixo"><a class="btn" href="#contato"><span>Quero mais clientes</span><svg aria-hidden="true"><use href="#i-ne"/></svg></a></div>
 
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/track.js"></script>
